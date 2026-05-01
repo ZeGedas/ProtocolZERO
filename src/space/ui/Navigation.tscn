@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b2u63d2fww0i0"]
+
+[ext_resource type="Texture2D" uid="uid://bgl7i5d8q5hho" path="res://assets/sprites/UI_Flat_IconPlay01b.png" id="1_8kbth"]
+[ext_resource type="Script" uid="uid://0sbdlbf46slu" path="res://src/space/ui/navigation.gd" id="1_plfbp"]
+
+[node name="Navigation" type="CanvasLayer" unique_id=1034584487]
+script = ExtResource("1_plfbp")
+
+[node name="ZenithPointer" type="Sprite2D" parent="." unique_id=387045963]
+modulate = Color(0.30588236, 0.8980392, 0.25490198, 1)
+texture = ExtResource("1_8kbth")
+
+[node name="MeridianPointer" type="Sprite2D" parent="." unique_id=217353170]
+modulate = Color(0.37254903, 0.17254902, 0.41568628, 1)
+texture = ExtResource("1_8kbth")
+
+[node name="XeroxPointer" type="Sprite2D" parent="." unique_id=396935060]
+texture = ExtResource("1_8kbth")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://csbg7g0x4jjgh"]
+
+[ext_resource type="Script" uid="uid://y1ya227ibp58" path="res://src/planets/player/player.gd" id="1_slxc5"]
+[ext_resource type="Texture2D" uid="uid://d1yk6prri1t2u" path="res://assets/sprites/characters/Remus.png" id="2_slxc5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_slxc5"]
+radius = 9.0
+height = 28.0
+
+[node name="Player" type="CharacterBody2D" unique_id=667306667]
+script = ExtResource("1_slxc5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1335142243]
+texture = ExtResource("2_slxc5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=174986964]
+shape = SubResource("CapsuleShape2D_slxc5")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=954304356]
+position_smoothing_enabled = true

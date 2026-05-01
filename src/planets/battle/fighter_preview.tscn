@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ck7rabt0wbynt"]
+
+[ext_resource type="Script" uid="uid://cdog7plw8x5ve" path="res://src/planets/battle/fighter_preview.gd" id="1_vio2c"]
+[ext_resource type="FontFile" uid="uid://0w30vavp6xxl" path="res://assets/fonts/PixeloidSans.ttf" id="2_30ily"]
+[ext_resource type="Texture2D" uid="uid://bgl7i5d8q5hho" path="res://assets/sprites/UI_Flat_IconPlay01b.png" id="3_4qya7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30ily"]
+size = Vector2(52, 94)
+
+[node name="FighterPreview" type="Node2D" unique_id=889176569]
+script = ExtResource("1_vio2c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1871731135]
+
+[node name="Label" type="Label" parent="." unique_id=914836943]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 20.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_30ily")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1598952148]
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=630244061]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=170117408]
+shape = SubResource("RectangleShape2D_30ily")
+
+[node name="SelectionVisual" type="Sprite2D" parent="." unique_id=1737054695]
+visible = false
+modulate = Color(0.91764706, 0.85490197, 0, 1)
+position = Vector2(0, -64.455)
+rotation = 1.5707964
+texture = ExtResource("3_4qya7")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

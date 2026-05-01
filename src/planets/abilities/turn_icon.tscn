@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bacn4ugkrgcto"]
+
+[ext_resource type="Texture2D" uid="uid://bkbxmky2cgcaj" path="res://assets/sprites/battle_ui/Button04.png" id="1_r7ups"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2k0ts"]
+texture = ExtResource("1_r7ups")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[node name="TurnIcon" type="PanelContainer" unique_id=334555878]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_2k0ts")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1686927680]
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5

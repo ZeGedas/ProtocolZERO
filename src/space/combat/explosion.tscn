@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://g7albghbn1wn"]
+
+[ext_resource type="Texture2D" uid="uid://csfy5667k4p6q" path="res://assets/sprites/turret_02_explosion_01_anim.png" id="1_0jgrm"]
+[ext_resource type="Script" uid="uid://dwudnns7fu6e" path="res://src/space/combat/explosion.gd" id="1_iqp7n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqp7n"]
+atlas = ExtResource("1_0jgrm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jgrm"]
+atlas = ExtResource("1_0jgrm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5njbu"]
+atlas = ExtResource("1_0jgrm")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wci3p"]
+atlas = ExtResource("1_0jgrm")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvmh6"]
+atlas = ExtResource("1_0jgrm")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c10h8"]
+atlas = ExtResource("1_0jgrm")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_la0q4"]
+atlas = ExtResource("1_0jgrm")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5qsi0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqp7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jgrm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5njbu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wci3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvmh6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c10h8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_la0q4")
+}],
+"loop": false,
+"name": &"Explosion",
+"speed": 20.0
+}]
+
+[node name="explosion" type="AnimatedSprite2D" unique_id=335842357]
+z_index = 10
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_5qsi0")
+animation = &"Explosion"
+autoplay = "Explosion"
+frame = 6
+frame_progress = 1.0
+script = ExtResource("1_iqp7n")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

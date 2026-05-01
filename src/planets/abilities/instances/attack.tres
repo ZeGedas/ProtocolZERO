@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DamageAbility" format=3 uid="uid://oyjrljbo3a4n"]
+
+[ext_resource type="Script" uid="uid://ceeadgnt0coy2" path="res://src/planets/abilities/templates/damage_ability.gd" id="1_fvtvv"]
+
+[resource]
+script = ExtResource("1_fvtvv")
+damage = 50
+name = "Attack"
+ap_cost = 20
+metadata/_custom_type_script = "uid://ceeadgnt0coy2"

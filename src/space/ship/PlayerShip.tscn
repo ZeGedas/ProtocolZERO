@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cdlh8mxscseb3"]
+
+[ext_resource type="Script" uid="uid://bmbkkydibmn1y" path="res://src/space/ship/player_ship.gd" id="1_bjbea"]
+[ext_resource type="Texture2D" uid="uid://x046o2lgnnl4" path="res://assets/sprites/PlayerShip.png" id="2_bjbea"]
+[ext_resource type="PackedScene" uid="uid://yg0rjcynamrv" path="res://src/space/combat/laser.tscn" id="2_xo6kx"]
+[ext_resource type="Texture2D" uid="uid://jybpikvi221" path="res://assets/sprites/exhaust_01a.png" id="4_cjetb"]
+[ext_resource type="Texture2D" uid="uid://cwiftfchay2ev" path="res://assets/sprites/exhaust_01b.png" id="5_8ksbm"]
+[ext_resource type="Script" uid="uid://b2yjhgslbvvyf" path="res://src/space/ship/camera_2d.gd" id="6_8ksbm"]
+[ext_resource type="Texture2D" uid="uid://csfy5667k4p6q" path="res://assets/sprites/turret_02_explosion_01_anim.png" id="7_t81kp"]
+[ext_resource type="Texture2D" uid="uid://dshtajeran8mr" path="res://assets/sprites/BarV1_ProgressBar.png" id="9_wyvbm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t81kp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cjetb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8ksbm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_107aq"]
+radius = 13.0
+height = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gimqo"]
+atlas = ExtResource("7_t81kp")
+region = Rect2(72, 8, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1b2rk"]
+atlas = ExtResource("7_t81kp")
+region = Rect2(72, 8, 16, 16)
+
+[node name="PlayerShip" type="CharacterBody2D" unique_id=145354486]
+script = ExtResource("1_bjbea")
+laser_scene = ExtResource("2_xo6kx")
+
+[node name="ThrusterFlame" type="AnimatedSprite2D" parent="." unique_id=161905338]
+position = Vector2(0, 41)
+sprite_frames = SubResource("SpriteFrames_t81kp")
+frame_progress = 0.4558152
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1191747717]
+scale = Vector2(0.5625, 0.578125)
+texture = ExtResource("2_bjbea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=758240836]
+shape = SubResource("CapsuleShape2D_107aq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1934448321]
+script = ExtResource("6_8ksbm")
+
+[node name="ShipCooldownBar" type="TextureProgressBar" parent="." unique_id=428343548]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 32.0
+offset_bottom = 32.0
+fill_mode = 4
+texture_under = SubResource("AtlasTexture_gimqo")
+texture_progress = SubResource("AtlasTexture_1b2rk")
+tint_under = Color(0.2014904, 0.24388617, 0.39697084, 1)
+
+[node name="ShipEnergyBar" type="TextureProgressBar" parent="." unique_id=713945278]
+top_level = true
+offset_left = -26.999996
+offset_top = 62.999996
+offset_right = 247.0
+offset_bottom = 88.0
+scale = Vector2(0.2, 0.2)
+fill_mode = 6
+texture_progress = ExtResource("9_wyvbm")

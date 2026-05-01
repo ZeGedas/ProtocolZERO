@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ikvaaa01ee1d"]
+
+[ext_resource type="Script" uid="uid://idl0526mlfhe" path="res://src/planets/enemy/enemy.gd" id="1_mckew"]
+[ext_resource type="Texture2D" uid="uid://c3yh640raschb" path="res://assets/sprites/characters/NSO Private.png" id="2_mckew"]
+[ext_resource type="Resource" uid="uid://dgqgns842h6jg" path="res://src/planets/enemy/nso_patrol.tres" id="2_o2sqs"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mckew"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o2sqs"]
+radius = 62.008064
+
+[node name="Enemy" type="CharacterBody2D" unique_id=586620960]
+script = ExtResource("1_mckew")
+combat_group = ExtResource("2_o2sqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2076413871]
+texture = ExtResource("2_mckew")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1405706716]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_mckew")
+
+[node name="EncounterZone" type="Area2D" parent="." unique_id=517465462]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EncounterZone" unique_id=1630144127]
+shape = SubResource("CircleShape2D_o2sqs")
+
+[node name="WanderTimer" type="Timer" parent="." unique_id=124265293]

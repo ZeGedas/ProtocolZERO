@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://c0kr5l83md86h"]
+
+[ext_resource type="Script" uid="uid://o7dvhc85wc0r" path="res://src/space/core/PlanetData.gd" id="1_cyf6p"]
+
+[resource]
+script = ExtResource("1_cyf6p")
+planet_name = "Zenith"
+scene_to_load = "uid://bu58gi2kvj5y7"
+metadata/_custom_type_script = "uid://o7dvhc85wc0r"

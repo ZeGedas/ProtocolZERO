@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c0vu8y316h7sc"]
+
+[ext_resource type="Texture2D" uid="uid://bcgjubpw4fkmu" path="res://assets/sprites/asteroids/1.png" id="1_fog7l"]
+[ext_resource type="Script" uid="uid://dso7frcjvjv0n" path="res://src/space/environment/asteroid.gd" id="1_xhldf"]
+[ext_resource type="Texture2D" uid="uid://b6y1at4768yri" path="res://assets/sprites/asteroids/2.png" id="3_t1nyr"]
+[ext_resource type="Texture2D" uid="uid://b624myp0kkyd3" path="res://assets/sprites/asteroids/3.png" id="4_vquok"]
+[ext_resource type="Texture2D" uid="uid://bkj2bjs5kk6pu" path="res://assets/sprites/asteroids/4.png" id="5_myw75"]
+[ext_resource type="Texture2D" uid="uid://jc2hes72skdg" path="res://assets/sprites/asteroids/5.png" id="6_w1jsb"]
+[ext_resource type="Texture2D" uid="uid://du03fuononb7b" path="res://assets/sprites/asteroids/6.png" id="7_6itk5"]
+[ext_resource type="Texture2D" uid="uid://c2fmj6htcnag8" path="res://assets/sprites/asteroids/7.png" id="8_bptv4"]
+[ext_resource type="Texture2D" uid="uid://bx6xo2gamk8c3" path="res://assets/sprites/asteroids/8.png" id="9_86wyo"]
+[ext_resource type="Texture2D" uid="uid://cmssiqadbhr0l" path="res://assets/sprites/asteroids/9.png" id="10_vu6bm"]
+[ext_resource type="Texture2D" uid="uid://bs0owuimvvdrk" path="res://assets/sprites/asteroids/10.png" id="11_4h2xn"]
+[ext_resource type="PackedScene" uid="uid://g7albghbn1wn" path="res://src/space/combat/explosion.tscn" id="12_vquok"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xhldf"]
+radius = 53.08484
+
+[node name="Asteroid" type="StaticBody2D" unique_id=767939033 groups=["asteroids"]]
+script = ExtResource("1_xhldf")
+textures = Array[Texture2D]([ExtResource("1_fog7l"), ExtResource("3_t1nyr"), ExtResource("4_vquok"), ExtResource("5_myw75"), ExtResource("6_w1jsb"), ExtResource("7_6itk5"), ExtResource("8_bptv4"), ExtResource("9_86wyo"), ExtResource("10_vu6bm"), ExtResource("11_4h2xn")])
+explosion_scene = ExtResource("12_vquok")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1624777471]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_fog7l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968994831]
+shape = SubResource("CircleShape2D_xhldf")

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dm0hwtynjjkyd"]
+
+[ext_resource type="Script" uid="uid://bck46jtak1crt" path="res://src/planets/enemy/enemy_spawn_area.gd" id="1_77rkb"]
+
+[node name="EnemySpawnArea" type="Node2D" unique_id=1787562175]
+script = ExtResource("1_77rkb")
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1988876287]
+offset_right = 40.0
+offset_bottom = 40.0

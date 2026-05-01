@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DamageAbility" format=3 uid="uid://dviys8eceglm0"]
+
+[ext_resource type="Script" uid="uid://ceeadgnt0coy2" path="res://src/planets/abilities/templates/damage_ability.gd" id="1_5uhao"]
+
+[resource]
+script = ExtResource("1_5uhao")
+damage = 15
+name = "Punch"
+ap_cost = 5
+metadata/_custom_type_script = "uid://ceeadgnt0coy2"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyGroup" format=3 uid="uid://dgqgns842h6jg"]
+
+[ext_resource type="Script" uid="uid://vftwep55kblw" path="res://src/planets/abilities/characters/character_stats.gd" id="1_qrq6e"]
+[ext_resource type="Script" uid="uid://dgdvltemjccqt" path="res://src/planets/enemy/enemy_group.gd" id="2_4l8pa"]
+[ext_resource type="Resource" uid="uid://c2ovujdxwta0k" path="res://src/planets/abilities/characters/NSO Private.tres" id="2_dp6xu"]
+
+[resource]
+script = ExtResource("2_4l8pa")
+enemies = Array[ExtResource("1_qrq6e")]([ExtResource("2_dp6xu"), ExtResource("2_dp6xu"), ExtResource("2_dp6xu")])
+metadata/_custom_type_script = "uid://dgdvltemjccqt"

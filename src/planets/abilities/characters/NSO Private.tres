@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://c2ovujdxwta0k"]
+
+[ext_resource type="Script" uid="uid://ddq0nylhtfded" path="res://src/planets/abilities/ability.gd" id="1_ww111"]
+[ext_resource type="Resource" uid="uid://co6hn0nbr6xds" path="res://src/planets/abilities/instances/enemy_attack.tres" id="2_n5dua"]
+[ext_resource type="Script" uid="uid://vftwep55kblw" path="res://src/planets/abilities/characters/character_stats.gd" id="2_rbqx6"]
+
+[resource]
+script = ExtResource("2_rbqx6")
+name = "NSO Private"
+abilities = Array[ExtResource("1_ww111")]([ExtResource("2_n5dua")])
+metadata/_custom_type_script = "uid://vftwep55kblw"

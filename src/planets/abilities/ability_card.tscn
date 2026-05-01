@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b7tjci025fm4j"]
+
+[ext_resource type="FontFile" uid="uid://0w30vavp6xxl" path="res://assets/fonts/PixeloidSans.ttf" id="1_ptw8m"]
+[ext_resource type="Texture2D" uid="uid://dp3xt8tw1w8am" path="res://assets/sprites/battle_ui/SelectPanel01.png" id="1_t5bhq"]
+[ext_resource type="Texture2D" uid="uid://dbr4vn6sj7gjq" path="res://assets/sprites/battle_ui/SelectPanel02.png" id="2_m8idf"]
+[ext_resource type="Texture2D" uid="uid://c7lp38553hjou" path="res://assets/sprites/battle_ui/SelectPanel03.png" id="3_gaglh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m8idf"]
+texture = ExtResource("1_t5bhq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gaglh"]
+texture = ExtResource("2_m8idf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ptw8m"]
+texture = ExtResource("3_gaglh")
+
+[node name="AbilityCard" type="Button" unique_id=1092074933]
+custom_minimum_size = Vector2(200, 100)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -75.0
+offset_right = 403.0
+offset_bottom = 75.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ptw8m")
+theme_override_styles/normal = SubResource("StyleBoxTexture_m8idf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gaglh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ptw8m")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1046512045]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -22.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1602437380]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=510339394]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ptw8m")
+
+[node name="DescLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1286794426]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ptw8m")

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://yg0rjcynamrv"]
+
+[ext_resource type="Script" uid="uid://bkpbojtkufan7" path="res://src/space/combat/laser.gd" id="1_c3nuh"]
+[ext_resource type="Texture2D" uid="uid://bpr1r70cihk03" path="res://assets/sprites/turret_02_beam_01_anim.png" id="1_hhale"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3nuh"]
+atlas = ExtResource("1_hhale")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjd8x"]
+atlas = ExtResource("1_hhale")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m20xw"]
+atlas = ExtResource("1_hhale")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mchgm"]
+atlas = ExtResource("1_hhale")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ql4aa"]
+atlas = ExtResource("1_hhale")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_05phu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3nuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjd8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m20xw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mchgm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ql4aa")
+}],
+"loop": true,
+"name": &"Laser",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hhale"]
+size = Vector2(4, 8)
+
+[node name="Laser" type="Area2D" unique_id=1513824954]
+script = ExtResource("1_c3nuh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1691649140]
+scale = Vector2(1.9375, 0.25)
+sprite_frames = SubResource("SpriteFrames_05phu")
+animation = &"Laser"
+autoplay = "Laser"
+frame_progress = 0.70567256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=667667822]
+shape = SubResource("RectangleShape2D_hhale")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=968230158]
+rect = Rect2(-3, -4, 6, 8)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_screen_exited"]

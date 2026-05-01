@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cum6bn2637co6"]
+
+[ext_resource type="PackedScene" uid="uid://cdlh8mxscseb3" path="res://src/space/ship/PlayerShip.tscn" id="1_as727"]
+[ext_resource type="Script" uid="uid://yec3ryhq7yu1" path="res://src/space/space_view.gd" id="1_njkvf"]
+[ext_resource type="Texture2D" uid="uid://627v7tudkxbu" path="res://assets/sprites/Space Background.png" id="2_as727"]
+[ext_resource type="PackedScene" uid="uid://cceij4iayt6t5" path="res://src/space/environment/star.tscn" id="3_740vr"]
+[ext_resource type="PackedScene" uid="uid://bl4fixql3vpkm" path="res://src/space/environment/planet_zenith.tscn" id="4_aq2ml"]
+[ext_resource type="PackedScene" uid="uid://cdnwqr6mltvnq" path="res://src/space/environment/planet_meridian.tscn" id="6_dim74"]
+[ext_resource type="PackedScene" uid="uid://dm574etkvrmy1" path="res://src/space/environment/planet_xerox.tscn" id="7_1jm84"]
+[ext_resource type="PackedScene" uid="uid://b2u63d2fww0i0" path="res://src/ui/Navigation.tscn" id="8_17jjy"]
+[ext_resource type="Script" uid="uid://b8q63c74dc4l1" path="res://src/space/asteroid_belt.gd" id="9_j1oyg"]
+
+[node name="SpaceView" type="Node2D" unique_id=462124361]
+script = ExtResource("1_njkvf")
+
+[node name="PlayerShip" parent="." unique_id=145354486 instance=ExtResource("1_as727")]
+position = Vector2(265, 223)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1558240059]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=450798268]
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(3000, 3000)
+
+[node name="Background" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1717508132]
+texture = ExtResource("2_as727")
+
+[node name="Star" parent="." unique_id=1238583125 instance=ExtResource("3_740vr")]
+scale = Vector2(4, 4)
+
+[node name="Orbits" type="Node2D" parent="." unique_id=1059329305]
+
+[node name="ZenithOrbit" type="Node2D" parent="Orbits" unique_id=1536859714]
+
+[node name="PlanetZenith" parent="Orbits/ZenithOrbit" unique_id=271243551 instance=ExtResource("4_aq2ml")]
+position = Vector2(1500, 0)
+
+[node name="MeridianOrbit" type="Node2D" parent="Orbits" unique_id=2120468095]
+rotation = 0.34906584
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PlanetMeridian" parent="Orbits/MeridianOrbit" unique_id=2020527758 instance=ExtResource("6_dim74")]
+position = Vector2(3500, 0)
+scale = Vector2(0.7, 0.7)
+
+[node name="XeroxOrbit" type="Node2D" parent="Orbits" unique_id=2141374993]
+rotation = -0.34906584
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PlanetXerox" parent="Orbits/XeroxOrbit" unique_id=908842105 instance=ExtResource("7_1jm84")]
+position = Vector2(7000, 0)
+scale = Vector2(0.5, 0.5)
+
+[node name="AsteroidBeltOrbit" type="Node2D" parent="Orbits" unique_id=704915109]
+
+[node name="AsteroidBelt" type="Node2D" parent="Orbits/AsteroidBeltOrbit" unique_id=846281132]
+script = ExtResource("9_j1oyg")
+asteroid_count = 200
+radius_min = 2500.0
+radius_max = 3000.0
+
+[node name="Navigation" parent="." unique_id=1034584487 node_paths=PackedStringArray("player", "planets") instance=ExtResource("8_17jjy")]
+player = NodePath("../PlayerShip")
+planets = [NodePath("../Orbits/XeroxOrbit/PlanetXerox"), NodePath("../Orbits/MeridianOrbit/PlanetMeridian"), NodePath("../Orbits/ZenithOrbit/PlanetZenith")]

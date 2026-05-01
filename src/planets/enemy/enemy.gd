@@ -1,0 +1,63 @@
+extends CharacterBody2D
+
+@export var speed: float = 60.0
+@export var wander_radius: float = 200.0
+@export var fight_scene_path: String = "res://src/planets/battle/battle_scene.tscn"
+@export var combat_group: EnemyGroup
+
+@onready var wander_timer = $WanderTimer
+@onready var encounter_zone = $EncounterZone
+
+var start_position: Vector2
+var target_position: Vector2
+var is_moving: bool = false
+
+func _ready() -> void:
+	start_position = global_position
+	target_position = global_position
+	
+	encounter_zone.body_entered.connect(_on_player_entered_encounter)
+	wander_timer.timeout.connect(_set_new_target)
+	
+	is_moving = false
+	wander_timer.start(randf_range(0.5, 4.0))
+
+func _physics_process(delta: float) -> void:
+	if is_moving:
+		var direction = global_position.direction_to(target_position)
+		velocity = direction * speed
+		if global_position.distance_to(target_position) < 2.0:
+			_stop_moving()
+		move_and_slide()
+	else:
+		velocity = Vector2.ZERO
+
+func _set_new_target() -> void:
+	var angle = randf() * TAU
+	var distance = randf() * wander_radius
+	var random_offset = Vector2(cos(angle), sin(angle)) * distance
+	
+	target_position = start_position + random_offset
+	is_moving = true
+
+func _stop_moving() -> void:
+	is_moving = false
+	wander_timer.start(randf_range(2.0, 5.0))
+
+func _on_player_entered_encounter(body: Node2D) -> void:
+	if body.is_in_group("Player") or body.name == "Player":
+		start_battle()
+
+func start_battle() -> void:
+	var enemy_names = []
+	
+	if combat_group and combat_group.enemies.size() > 0:
+		for stats in combat_group.enemies:
+			enemy_names.append(stats.name)
+	else:
+		enemy_names = ["nso_private"]
+		print("Warning: No combat_group assigned to enemy!")
+	
+	var players = ["Remus"]
+	set_physics_process(false)
+	BattleManager.setup_battle(players, enemy_names, get_tree().current_scene.scene_file_path)

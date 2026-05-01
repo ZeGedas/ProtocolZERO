@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://bke4b0ntb18un"]
+
+[ext_resource type="Script" uid="uid://ddq0nylhtfded" path="res://src/planets/abilities/ability.gd" id="1_v8mn5"]
+[ext_resource type="Resource" uid="uid://dviys8eceglm0" path="res://src/planets/abilities/instances/punch.tres" id="2_66jp4"]
+[ext_resource type="Script" uid="uid://vftwep55kblw" path="res://src/planets/abilities/characters/character_stats.gd" id="2_fpjft"]
+[ext_resource type="Resource" uid="uid://c2wxc0le3i64l" path="res://src/planets/abilities/instances/shoot.tres" id="3_66jp4"]
+[ext_resource type="Resource" uid="uid://oyjrljbo3a4n" path="res://src/planets/abilities/instances/attack.tres" id="4_nc6xu"]
+
+[resource]
+script = ExtResource("2_fpjft")
+name = "Remus"
+abilities = Array[ExtResource("1_v8mn5")]([ExtResource("2_66jp4"), ExtResource("3_66jp4"), ExtResource("4_nc6xu")])
+metadata/_custom_type_script = "uid://vftwep55kblw"

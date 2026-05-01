@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://vyj14o46tth7"]
+
+[ext_resource type="Script" uid="uid://cvwemhb7806l0" path="res://src/planets/battle/battle_scene.gd" id="1_0omuh"]
+[ext_resource type="PackedScene" uid="uid://ck7rabt0wbynt" path="res://src/planets/battle/fighter_preview.tscn" id="2_tefoc"]
+[ext_resource type="PackedScene" uid="uid://b7tjci025fm4j" path="res://src/planets/abilities/ability_card.tscn" id="3_tefoc"]
+[ext_resource type="PackedScene" uid="uid://bacn4ugkrgcto" path="res://src/planets/abilities/turn_icon.tscn" id="4_fo4t6"]
+[ext_resource type="Texture2D" uid="uid://bkgdhcnb6uosm" path="res://assets/sprites/battle_ui/MainPanel03.png" id="4_mm76i"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fo4t6"]
+texture = ExtResource("4_mm76i")
+
+[node name="BattleScene" type="Node2D" unique_id=973845041]
+script = ExtResource("1_0omuh")
+fighter_preview_scene = ExtResource("2_tefoc")
+ability_card_scene = ExtResource("3_tefoc")
+turn_icon_scene = ExtResource("4_fo4t6")
+
+[node name="PlayerPositions" type="Node2D" parent="." unique_id=2100765872]
+
+[node name="Pos1" type="Marker2D" parent="PlayerPositions" unique_id=875254201]
+position = Vector2(153, 350)
+
+[node name="EnemyPositions" type="Node2D" parent="." unique_id=1628041593]
+
+[node name="Pos0" type="Marker2D" parent="EnemyPositions" unique_id=318467851]
+position = Vector2(836, 414)
+
+[node name="Pos1" type="Marker2D" parent="EnemyPositions" unique_id=371306622]
+position = Vector2(1040, 412)
+
+[node name="Pos2" type="Marker2D" parent="EnemyPositions" unique_id=1859348933]
+position = Vector2(933, 289)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=248796287]
+
+[node name="BattleHUD" type="PanelContainer" parent="CanvasLayer" unique_id=725281889]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -143.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_fo4t6")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BattleHUD" unique_id=1118310095]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MainHBox" type="HBoxContainer" parent="CanvasLayer/BattleHUD/MarginContainer" unique_id=41641256]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=405745921]
+custom_minimum_size = Vector2(800, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="AbilitiesList" type="HBoxContainer" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox/ScrollContainer" unique_id=376926329]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=1856336963]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 10
+expand_mode = 1
+stretch_mode = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1084608372]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="TurnOrderList" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1148456893]
+layout_mode = 2
