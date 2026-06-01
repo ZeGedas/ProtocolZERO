@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://bu58gi2kvj5y7"]
 
+[ext_resource type="Script" uid="uid://b6db8lhfsp30s" path="res://src/planets/base_planet.gd" id="1_nidmw"]
 [ext_resource type="Texture2D" uid="uid://d0pff4m8evnld" path="res://assets/sprites/environment/buildings/Walls.png" id="2_1xbky"]
 [ext_resource type="Texture2D" uid="uid://0c2lgfraiqlf" path="res://assets/sprites/environment/tilesets/Tileset-Terrain2.png" id="2_7hnr6"]
 [ext_resource type="PackedScene" uid="uid://csbg7g0x4jjgh" path="res://src/planets/player/player.tscn" id="2_r47mc"]
@@ -13996,6 +13997,7 @@ sources/1 = SubResource("TileSetAtlasSource_ku7s3")
 sources/2 = SubResource("TileSetAtlasSource_f7ydn")
 
 [node name="PlanetZenithSurface" type="Node2D" unique_id=776980708]
+script = ExtResource("1_nidmw")
 
 [node name="Layers" type="Node2D" parent="." unique_id=963572878]
 

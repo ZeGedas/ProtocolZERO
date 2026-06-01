@@ -4,6 +4,9 @@
 [ext_resource type="FontFile" uid="uid://0w30vavp6xxl" path="res://assets/fonts/PixeloidSans.ttf" id="2_30ily"]
 [ext_resource type="Texture2D" uid="uid://bgl7i5d8q5hho" path="res://assets/sprites/UI_Flat_IconPlay01b.png" id="3_4qya7"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4qya7"]
+bg_color = Color(0.7194535, 2.5509298e-06, 5.7756904e-07, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_30ily"]
 size = Vector2(52, 94)
 
@@ -21,9 +24,23 @@ theme_override_fonts/font = ExtResource("2_30ily")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1598952148]
-offset_right = 4.0
-offset_bottom = 27.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=199603088]
+offset_left = -48.0
+offset_top = 50.0
+offset_right = 48.0
+offset_bottom = 87.0
+alignment = 1
+
+[node name="HPBar" type="ProgressBar" parent="VBoxContainer" unique_id=1598952148]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_30ily")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4qya7")
+show_percentage = false
+
+[node name="APLabel" type="Label" parent="VBoxContainer" unique_id=227213606]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_30ily")
+theme_override_font_sizes/font_size = 16
 
 [node name="Area2D" type="Area2D" parent="." unique_id=630244061]
 

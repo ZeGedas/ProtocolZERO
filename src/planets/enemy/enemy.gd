@@ -13,6 +13,10 @@ var target_position: Vector2
 var is_moving: bool = false
 
 func _ready() -> void:
+	if BattleManager.defeated_enemies.has(String(get_path())):
+		queue_free()
+		return
+	
 	start_position = global_position
 	target_position = global_position
 	
@@ -23,6 +27,17 @@ func _ready() -> void:
 	wander_timer.start(randf_range(0.5, 4.0))
 
 func _physics_process(delta: float) -> void:
+	if BattleManager.is_encounter_on_cooldown:
+		if is_moving:
+			var direction = global_position.direction_to(target_position)
+			velocity = direction * speed
+			if global_position.distance_to(target_position) < 2.0:
+				_stop_moving()
+			move_and_slide()
+		else:
+			velocity = Vector2.ZERO
+		return
+
 	if is_moving:
 		var direction = global_position.direction_to(target_position)
 		velocity = direction * speed
@@ -45,6 +60,10 @@ func _stop_moving() -> void:
 	wander_timer.start(randf_range(2.0, 5.0))
 
 func _on_player_entered_encounter(body: Node2D) -> void:
+	if BattleManager.is_encounter_on_cooldown:
+		print("Žaidėjas ką tik grįžo iš kovos, NSO ignoruoja jį.")
+		return
+	
 	if body.is_in_group("Player") or body.name == "Player":
 		start_battle()
 
@@ -58,6 +77,13 @@ func start_battle() -> void:
 		enemy_names = ["nso_private"]
 		print("Warning: No combat_group assigned to enemy!")
 	
-	var players = ["Remus"]
+	var players = PartyManager.get_active_party_names()
+	
 	set_physics_process(false)
-	BattleManager.setup_battle(players, enemy_names, get_tree().current_scene.scene_file_path)
+	
+	var unique_enemy_id = String(get_path())
+	
+	var player_node = get_tree().current_scene.find_child("Player", true, false)
+	var player_pos = player_node.global_position if player_node else Vector2.ZERO
+	
+	BattleManager.setup_battle(players, enemy_names, get_tree().current_scene.scene_file_path, unique_enemy_id, player_pos)

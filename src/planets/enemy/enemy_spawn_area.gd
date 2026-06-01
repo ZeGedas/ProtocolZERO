@@ -13,8 +13,16 @@ func spawn_enemies() -> void:
 	if enemy_scene == null:
 		print("Error: no selected enemy")
 		return
+	
 	for i in range(enemy_count):
+		var unique_id = "PlanetEnemy_" + str(i)
+		
+		if unique_id in BattleManager.defeated_enemies:
+			continue
+			
 		var enemy = enemy_scene.instantiate()
+		enemy.name = unique_id
+		
 		var random_pos = Vector2(
 			randf_range(0, area_size.x),
 			randf_range(0, area_size.y)

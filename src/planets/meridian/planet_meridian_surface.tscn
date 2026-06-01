@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://ea8a6aohcqf0"]
 
 [ext_resource type="Texture2D" uid="uid://dqxm8xmmqdl3" path="res://icon.svg" id="1_jk4jg"]
+[ext_resource type="Script" uid="uid://b6db8lhfsp30s" path="res://src/planets/base_planet.gd" id="1_kmess"]
 
 [node name="PlanetMeridianSurface" type="Node2D" unique_id=733510208]
+script = ExtResource("1_kmess")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=459236423]
 position = Vector2(577.5, 320.5)

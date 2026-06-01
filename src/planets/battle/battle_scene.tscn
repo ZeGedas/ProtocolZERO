@@ -5,9 +5,32 @@
 [ext_resource type="PackedScene" uid="uid://b7tjci025fm4j" path="res://src/planets/abilities/ability_card.tscn" id="3_tefoc"]
 [ext_resource type="PackedScene" uid="uid://bacn4ugkrgcto" path="res://src/planets/abilities/turn_icon.tscn" id="4_fo4t6"]
 [ext_resource type="Texture2D" uid="uid://bkgdhcnb6uosm" path="res://assets/sprites/battle_ui/MainPanel03.png" id="4_mm76i"]
+[ext_resource type="Script" uid="uid://nahyibhdkk7o" path="res://src/planets/battle/battle_turn_manager.gd" id="6_40tuf"]
+[ext_resource type="FontFile" uid="uid://bon376t0ijvnn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="6_cr4yo"]
+[ext_resource type="FontFile" uid="uid://0w30vavp6xxl" path="res://assets/fonts/PixeloidSans.ttf" id="7_1s6qd"]
+[ext_resource type="Script" uid="uid://dml4q86818gxo" path="res://src/planets/battle/battle_ai.gd" id="7_ff1sw"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fo4t6"]
 texture = ExtResource("4_mm76i")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cr4yo"]
+content_margin_left = 100.0
+content_margin_top = 70.0
+content_margin_right = 100.0
+content_margin_bottom = 80.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.42961916, 7.70092e-07, 3.6098064e-07, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 20
+shadow_color = Color(0.40390328, 8.4228816e-07, 9.62615e-08, 1)
+shadow_size = 12
 
 [node name="BattleScene" type="Node2D" unique_id=973845041]
 script = ExtResource("1_0omuh")
@@ -18,7 +41,13 @@ turn_icon_scene = ExtResource("4_fo4t6")
 [node name="PlayerPositions" type="Node2D" parent="." unique_id=2100765872]
 
 [node name="Pos1" type="Marker2D" parent="PlayerPositions" unique_id=875254201]
-position = Vector2(153, 350)
+position = Vector2(158, 305)
+
+[node name="Pos2" type="Marker2D" parent="PlayerPositions" unique_id=719926771]
+position = Vector2(157, 433)
+
+[node name="Pos3" type="Marker2D" parent="PlayerPositions" unique_id=783638905]
+position = Vector2(154, 168)
 
 [node name="EnemyPositions" type="Node2D" parent="." unique_id=1628041593]
 
@@ -34,7 +63,7 @@ position = Vector2(933, 289)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=248796287]
 
 [node name="BattleHUD" type="PanelContainer" parent="CanvasLayer" unique_id=725281889]
-anchors_preset = -1
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -84,3 +113,76 @@ theme_override_constants/margin_right = 20
 
 [node name="TurnOrderList" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1148456893]
 layout_mode = 2
+
+[node name="MoralChoiceUI" type="ColorRect" parent="CanvasLayer" unique_id=1304962170]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MoralChoiceUI" unique_id=1582920774]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cr4yo")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MoralChoiceUI/PanelContainer" unique_id=1691726390]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer" unique_id=2095072280]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_cr4yo")
+theme_override_font_sizes/font_size = 50
+text = "VICTORY
+"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer" unique_id=1792078890]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_1s6qd")
+text = "Decide the fate of the NSO remnants...
+
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer" unique_id=1565202577]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+
+[node name="SpareButton" type="Button" parent="CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer/HBoxContainer" unique_id=88049808]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(6.016344e-07, 0.71068347, 0, 1)
+theme_override_colors/font_hover_color = Color(2.7675183e-06, 0.559168, 5.7756904e-07, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_cr4yo")
+theme_override_font_sizes/font_size = 42
+text = "SPARE"
+
+[node name="KillButton" type="Button" parent="CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1077653397]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(0.69919544, 2.0816549e-06, 6.738305e-07, 1)
+theme_override_colors/font_hover_color = Color(0.48775607, 1.0287948e-06, 3.3691526e-07, 1)
+theme_override_fonts/font = ExtResource("6_cr4yo")
+theme_override_font_sizes/font_size = 42
+text = "KILL"
+
+[node name="TurnManager" type="Node" parent="." unique_id=1338616656]
+script = ExtResource("6_40tuf")
+
+[node name="BattleAI" type="Node" parent="." unique_id=1311586090]
+script = ExtResource("7_ff1sw")

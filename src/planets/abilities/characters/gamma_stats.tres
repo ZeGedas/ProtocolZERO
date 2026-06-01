@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://d2ujb84mehn3g"]
+
+[ext_resource type="Script" uid="uid://ddq0nylhtfded" path="res://src/planets/abilities/ability.gd" id="1_5c03x"]
+[ext_resource type="Script" uid="uid://vftwep55kblw" path="res://src/planets/abilities/characters/character_stats.gd" id="2_42igp"]
+[ext_resource type="Resource" uid="uid://dviys8eceglm0" path="res://src/planets/abilities/instances/punch.tres" id="2_v00oc"]
+
+[resource]
+script = ExtResource("2_42igp")
+name = "Gamma"
+max_hp = 150
+max_ap = 80
+abilities = Array[ExtResource("1_5c03x")]([ExtResource("2_v00oc")])
+metadata/_custom_type_script = "uid://vftwep55kblw"
