@@ -15,13 +15,29 @@ extends Node2D
 @onready var spare_button = $CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer/HBoxContainer/SpareButton
 @onready var kill_button = $CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer/HBoxContainer/KillButton
 
+@onready var guard_button = $CanvasLayer/BattleHUD/MarginContainer/MainHBox/GuardButton
+@onready var items_button = $CanvasLayer/BattleHUD/MarginContainer/MainHBox/ItemsButton
+@onready var inventory_ui = $InventoryUI
+
+@onready var ability_selection_ui = $AbilitySelectonUI
+
 var player_fighters = []
 var enemy_fighters = []
 var battle_ending: bool = false
 var current_target: Node2D = null
 
+var is_selecting_item_target: bool = false
+var selected_item_id: String = ""
+
 func _ready() -> void:
 	spawn_teams()
+	
+	guard_button.pressed.connect(_on_guard_pressed)
+	items_button.pressed.connect(_on_items_pressed)
+	
+	inventory_ui.item_used_in_battle.connect(_on_item_used_success)
+	inventory_ui.item_selected_for_target.connect(_on_item_intent_selected)
+	inventory_ui.inventory_closed.connect(_on_inventory_closed_without_selection)
 	
 	turn_manager.turn_changed.connect(_on_turn_changed)
 	turn_manager.setup(self, player_fighters, enemy_fighters)
@@ -31,13 +47,21 @@ func _ready() -> void:
 
 func _on_turn_changed(active_fighter) -> void:
 	update_turn_queue_visuals()
+	cancel_item_selection()
+	
+	active_fighter.fighter_data["is_guarding"] = false 
+	print(active_fighter.fighter_data.name, " gynyba išjungta, laukia veiksmų.")
 	
 	if active_fighter.fighter_data.is_player:
 		update_character_ui(active_fighter.fighter_data.name)
 		active_fighter.update_ui_elements()
 		abilities_list.show()
+		guard_button.show()
+		items_button.show()
 	else:
 		abilities_list.hide()
+		guard_button.hide()
+		items_button.hide()
 		_process_enemy_turn(active_fighter)
 
 func _process_enemy_turn(attacker) -> void:
@@ -48,6 +72,33 @@ func _process_enemy_turn(attacker) -> void:
 	
 	await get_tree().create_timer(1.0).timeout
 	turn_manager.end_turn()
+
+func _on_item_intent_selected(item_id: String):
+	is_selecting_item_target = true
+	selected_item_id = item_id
+	
+	var item_data = InventoryManager.item_database[item_id]
+	print("Pasirinktas daiktas: ", item_data["name"], ". Pasirinkite komandos narį.")
+	
+	abilities_list.hide()
+	guard_button.hide()
+	items_button.hide()
+	
+	for fighter in player_fighters:
+		if is_instance_valid(fighter):
+			fighter.set_selection(true) 
+			fighter.modulate = Color(0.6, 0.8, 1.0)
+
+func cancel_item_selection():
+	is_selecting_item_target = false
+	selected_item_id = ""
+	for fighter in player_fighters:
+		if is_instance_valid(fighter):
+			fighter.set_selection(false)
+			if fighter.fighter_data.current_hp <= 0:
+				fighter.modulate = Color(0.4, 0.4, 0.4, 0.3)
+			else:
+				fighter.modulate = Color(1, 1, 1, 1.0)
 
 func _on_ability_selected(ability: Ability, caster_name: String):
 	if current_target == null: return
@@ -65,6 +116,31 @@ func _on_ability_selected(ability: Ability, caster_name: String):
 	abilities_list.hide()
 	await get_tree().create_timer(1.0).timeout
 	turn_manager.end_turn()
+
+func _on_guard_pressed() -> void:
+	var active_fighter = turn_manager.turn_queue[0]
+	if active_fighter and active_fighter.fighter_data.is_player:
+		active_fighter.fighter_data["is_guarding"] = true
+		print(active_fighter.fighter_data.name, " pasirinko gynybinę pozą. Žala mažės 50%.")
+		
+		abilities_list.hide()
+		guard_button.hide()
+		
+		await get_tree().create_timer(0.8).timeout
+		turn_manager.end_turn()
+
+func _on_items_pressed() -> void:
+	var active_fighter = turn_manager.turn_queue[0]
+	if active_fighter and active_fighter.fighter_data.is_player:
+		abilities_list.hide()
+		guard_button.hide()
+		items_button.hide()
+		
+		inventory_ui.toggle_inventory(true)
+
+func _on_inventory_closed_without_selection():
+	if not is_selecting_item_target:
+		_restore_player_turn_ui()
 
 # --- SĄRAŠŲ IR MIGRACIJOS LOGIKA ---
 
@@ -111,7 +187,8 @@ func create_fighter(fighter_name: String, pos: Vector2, is_player: bool):
 		"max_hp": max_hp,
 		"current_ap": max_ap,
 		"max_ap": max_ap,
-		"is_player": is_player
+		"is_player": is_player,
+		"is_guarding": false
 	}
 	
 	fighter.global_position = pos
@@ -156,20 +233,66 @@ func generate_ability_buttons(fighter_name: String):
 func _on_fighter_defeated(fighter):
 	if fighter == current_target:
 		current_target = null
-	if fighter in player_fighters:
-		player_fighters.erase(fighter)
+		
 	if fighter in enemy_fighters:
 		enemy_fighters.erase(fighter)
+		turn_manager.remove_from_queue(fighter)
+		fighter.queue_free()
 		if enemy_fighters.size() > 0:
 			select_target(enemy_fighters[0])
-	
-	turn_manager.remove_from_queue(fighter)
+	elif fighter in player_fighters:
+		print(fighter.fighter_data.name, " krito, bet lieka ekrane laukti prikėlimo.")
+		fighter.modulate = Color(0.4, 0.4, 0.4, 0.3)
+		if fighter.has_method("set_selection"):
+			fighter.set_selection(false)
+			
 	check_battle_status()
 	update_turn_queue_visuals()
 
 func _on_fighter_clicked(fighter):
-	if fighter in enemy_fighters:
-		select_target(fighter)
+	if is_selecting_item_target:
+		if fighter in player_fighters:
+			_apply_item_to_fighter(fighter)
+	else:
+		if fighter in enemy_fighters:
+			select_target(fighter)
+
+func _apply_item_to_fighter(target_fighter_node):
+	var was_dead = target_fighter_node.fighter_data.current_hp <= 0
+	var success = InventoryManager.use_item(selected_item_id, target_fighter_node.fighter_data)
+	
+	if success:
+		print("Sėkmingai panaudotas ", selected_item_id, " ant ", target_fighter_node.fighter_data.name)
+		
+		if was_dead and target_fighter_node.fighter_data.current_hp > 0:
+			target_fighter_node.modulate = Color(1, 1, 1, 1.0)
+			if turn_manager.has_method("add_to_queue"):
+				turn_manager.add_to_queue(target_fighter_node)
+				
+		cancel_item_selection()
+		inventory_ui.item_used_in_battle.emit()
+	else:
+		print("Nepavyko panaudoti daikto!")
+		cancel_item_selection()
+		inventory_ui.toggle_inventory(true)
+
+func _on_item_used_success() -> void:
+	print("Kova užfiksavo daikto panaudojimą. Atnaujiname UI ir baigiame ėjimą.")
+	
+	for fighter in player_fighters:
+		if is_instance_valid(fighter) and fighter.has_method("update_ui_elements"):
+			fighter.update_ui_elements()
+			if fighter.fighter_data.current_hp <= 0:
+				fighter.modulate = Color(0.4, 0.4, 0.4, 0.3)
+			else:
+				fighter.modulate = Color(1, 1, 1, 1.0)
+				
+	abilities_list.hide()
+	guard_button.hide()
+	items_button.hide()
+	
+	await get_tree().create_timer(0.8).timeout
+	turn_manager.end_turn()
 
 func select_target(fighter):
 	if current_target: current_target.set_selection(false)
@@ -203,9 +326,18 @@ func update_turn_queue_visuals():
 
 # --- KLAIDŲ IR BAIGTIES VALDYMAS ---
 
+func _unhandled_input(event):
+	if is_selecting_item_target and (event.is_action_pressed("ui_cancel") or event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed):
+		print("Daikto pasirinkimas atšauktas, grįžtama į inventorių.")
+		cancel_item_selection()
+		inventory_ui.toggle_inventory(true)
+
 func check_battle_status():
 	if battle_ending: return true
-	if player_fighters.size() == 0:
+	
+	var alive_players = player_fighters.filter(func(f): return f.fighter_data.current_hp > 0)
+	
+	if alive_players.size() == 0:
 		battle_ending = true
 		lose_battle()
 		return true
@@ -217,21 +349,86 @@ func check_battle_status():
 
 func win_battle():
 	for p in player_fighters:
-		PartyManager.update_member_stats(p.label.text, p.hp_bar.value, 0)
+		if is_instance_valid(p):
+			PartyManager.update_member_stats(p.fighter_data.name, p.hp_bar.value if "hp_bar" in p else p.fighter_data.current_hp, 0)
 	
-	show_moral_choice_ui()
+	var xp_gained = randi_range(50, 85)
+	var credits_gained = randi_range(20, 50)
+	
+	PartyManager.award_battle_rewards(xp_gained, credits_gained)
+	show_moral_choice_ui(xp_gained, credits_gained)
 
 func lose_battle():
 	for p in player_fighters: 
-		PartyManager.update_member_stats(p.label.text, 1, 0)
+		if is_instance_valid(p):
+			PartyManager.update_member_stats(p.fighter_data.name, 1, 0)
+	
+	PartyManager.award_defeat_rewards(20)
 	BattleManager.report_defeat()
+	
 	await get_tree().create_timer(1.5).timeout
-	get_tree().change_scene_to_file(BattleManager.return_scene)
+	_check_and_trigger_level_ups()
 
-func show_moral_choice_ui():
+func _check_and_trigger_level_ups():
+	if PartyManager.level_up_queue.size() == 0:
+		print("DEBUG_LEVEL_UP: No level ups in queue, leaving battle.")
+		get_tree().change_scene_to_file(BattleManager.return_scene)
+		return
+		
+	if is_instance_valid(ability_selection_ui):
+		# Svarbu: atjungiame seną signalą, jei toks buvo, kad nesidubliuotų
+		if ability_selection_ui.ability_selected.is_connected(_on_character_chosen_ability):
+			ability_selection_ui.ability_selected.disconnect(_on_character_chosen_ability)
+		
+		ability_selection_ui.ability_selected.connect(_on_character_chosen_ability)
+			
+	_process_next_level_up()
+
+func _process_next_level_up():
+	if PartyManager.level_up_queue.size() == 0:
+		print("DEBUG_LEVEL_UP: All level ups processed, changing scene.")
+		get_tree().change_scene_to_file(BattleManager.return_scene)
+		return
+		
+	var choice = PartyManager.level_up_queue[0]
+	var char_name = choice["char_name"]
+	var level = choice["level"]
+	
+	var stats = PartyManager.party_data[char_name].stats
+	var available_pool = stats.get_pool_for_level(level)
+	
+	print("DEBUG_LEVEL_UP: Checking ", char_name, " for level ", level, ". Pool size: ", available_pool.size())
+	
+	if available_pool.size() > 0:
+		if is_instance_valid(ability_selection_ui):
+			print("DEBUG_LEVEL_UP: Showing UI for ", char_name)
+			ability_selection_ui.setup_selection(char_name, level, available_pool)
+		else:
+			print("DEBUG_LEVEL_UP: ERROR - ability_selection_ui invalid!")
+			PartyManager.level_up_queue.pop_front()
+			_process_next_level_up()
+	else:
+		print("DEBUG_LEVEL_UP: ", char_name, " has no choices for level ", level, ". Skipping.")
+		PartyManager.level_up_queue.pop_front()
+		_process_next_level_up()
+
+func _on_character_chosen_ability(char_name: String, chosen_ability: Ability):
+	print("DEBUG_LEVEL_UP: Character ", char_name, " chose ability: ", chosen_ability.name)
+	PartyManager.learn_ability(char_name, chosen_ability)
+	
+	PartyManager.level_up_queue.pop_front()
+	
+	_process_next_level_up()
+
+func show_moral_choice_ui(xp_gained: int = 0, credits_gained: int = 0):
 	var enemy_count = enemy_fighters.size()
 	if enemy_count == 0:
 		enemy_count = BattleManager.enemy_team.size()
+	
+	var desc_label = $CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer/Label2
+	
+	if desc_label:
+		desc_label.text = "Gained: +" + str(xp_gained) + " XP and " + str(credits_gained) + " Credits.\n\nDecide the fate of the NSO remnants..."
 	
 	moral_choice_ui.show()
 	
@@ -253,10 +450,25 @@ func _on_kill_pressed(enemy_count: int):
 	
 func finish_battle_migration():
 	var tween = create_tween()
-	tween.tween_property(moral_choice_ui, "color", Color(0, 0, 0, 1.0), 0.4)
+	tween.tween_property(moral_choice_ui, "modulate:a", 0.0, 0.4)
 	
-	# Iškviečiame pergalės raportą
 	BattleManager.report_victory()
 	
 	await tween.finished
-	get_tree().change_scene_to_file(BattleManager.return_scene)
+	
+	moral_choice_ui.hide()
+	
+	_check_and_trigger_level_ups()
+
+func _restore_player_turn_ui():
+	var active_fighter = turn_manager.turn_queue[0] if turn_manager.turn_queue.size() > 0 else null
+	
+	if active_fighter and is_instance_valid(active_fighter):
+		if active_fighter.fighter_data.is_player and active_fighter.fighter_data.current_hp > 0:
+			abilities_list.show()
+			guard_button.show()
+			items_button.show()
+		else:
+			abilities_list.hide()
+			guard_button.hide()
+			items_button.hide()

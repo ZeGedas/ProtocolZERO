@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://de8eqdhiv6iei" path="res://assets/sprites/environment/buildings/Props.png" id="4_xqg4m"]
 [ext_resource type="PackedScene" uid="uid://dm0hwtynjjkyd" path="res://src/planets/enemy/enemy_spawn_area.tscn" id="6_m1fd0"]
 [ext_resource type="PackedScene" uid="uid://ikvaaa01ee1d" path="res://src/planets/enemy/enemy.tscn" id="7_m1fd0"]
+[ext_resource type="PackedScene" uid="uid://y1vlhjtfqah4" path="res://src/planets/UI/inventory_ui.tscn" id="10_41481"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1xbky"]
 texture = ExtResource("2_xk6jv")
@@ -14030,3 +14031,5 @@ enemy_scene = ExtResource("7_m1fd0")
 position = Vector2(266, 12)
 enemy_scene = ExtResource("7_m1fd0")
 enemy_count = 5
+
+[node name="InventoryUI" parent="." unique_id=1028348970 instance=ExtResource("10_41481")]

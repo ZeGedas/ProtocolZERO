@@ -9,9 +9,40 @@
 [ext_resource type="FontFile" uid="uid://bon376t0ijvnn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="6_cr4yo"]
 [ext_resource type="FontFile" uid="uid://0w30vavp6xxl" path="res://assets/fonts/PixeloidSans.ttf" id="7_1s6qd"]
 [ext_resource type="Script" uid="uid://dml4q86818gxo" path="res://src/planets/battle/battle_ai.gd" id="7_ff1sw"]
+[ext_resource type="Texture2D" uid="uid://dp3xt8tw1w8am" path="res://assets/sprites/battle_ui/SelectPanel01.png" id="7_ma3fd"]
+[ext_resource type="Texture2D" uid="uid://c7lp38553hjou" path="res://assets/sprites/battle_ui/SelectPanel03.png" id="8_1fu06"]
+[ext_resource type="Texture2D" uid="uid://dbr4vn6sj7gjq" path="res://assets/sprites/battle_ui/SelectPanel02.png" id="9_1fu06"]
+[ext_resource type="PackedScene" uid="uid://y1vlhjtfqah4" path="res://src/planets/UI/inventory_ui.tscn" id="13_vk14u"]
+[ext_resource type="PackedScene" uid="uid://bqb3gnkohpp0u" path="res://src/planets/UI/ability_selecton_ui.tscn" id="14_3o5q8"]
+
+[sub_resource type="Gradient" id="Gradient_1fu06"]
+interpolation_mode = 2
+colors = PackedColorArray(2.8878452e-07, 0.35238025, 0.5714849, 1, 1.0348111e-06, 0.25148517, 0.17668858, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vk14u"]
+gradient = SubResource("Gradient_1fu06")
+fill_from = Vector2(0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fo4t6"]
 texture = ExtResource("4_mm76i")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1fu06"]
+texture = ExtResource("7_ma3fd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3o5q8"]
+texture = ExtResource("9_1fu06")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vk14u"]
+texture = ExtResource("8_1fu06")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_brw44"]
+texture = ExtResource("7_ma3fd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h8mna"]
+texture = ExtResource("9_1fu06")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3own5"]
+texture = ExtResource("8_1fu06")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cr4yo"]
 content_margin_left = 100.0
@@ -37,6 +68,12 @@ script = ExtResource("1_0omuh")
 fighter_preview_scene = ExtResource("2_tefoc")
 ability_card_scene = ExtResource("3_tefoc")
 turn_icon_scene = ExtResource("4_fo4t6")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=76733577]
+offset_right = 1154.0
+offset_bottom = 650.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_vk14u")
 
 [node name="PlayerPositions" type="Node2D" parent="." unique_id=2100765872]
 
@@ -93,6 +130,26 @@ size_flags_stretch_ratio = 0.0
 
 [node name="AbilitiesList" type="HBoxContainer" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox/ScrollContainer" unique_id=376926329]
 layout_mode = 2
+
+[node name="GuardButton" type="Button" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=1090383619]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_1s6qd")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_1fu06")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3o5q8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vk14u")
+text = "GUARD"
+
+[node name="ItemsButton" type="Button" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=562637151]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_1s6qd")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_brw44")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_h8mna")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3own5")
+text = "ITEMS"
 
 [node name="Portrait" type="TextureRect" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=1856336963]
 custom_minimum_size = Vector2(100, 100)
@@ -186,3 +243,8 @@ script = ExtResource("6_40tuf")
 
 [node name="BattleAI" type="Node" parent="." unique_id=1311586090]
 script = ExtResource("7_ff1sw")
+
+[node name="InventoryUI" parent="." unique_id=1028348970 instance=ExtResource("13_vk14u")]
+
+[node name="AbilitySelectonUI" parent="." unique_id=568828269 instance=ExtResource("14_3o5q8")]
+visible = false

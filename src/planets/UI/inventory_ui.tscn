@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://y1vlhjtfqah4"]
+
+[ext_resource type="Theme" uid="uid://p76qcpt1nb1e" path="res://src/planets/UI/theme.tres" id="1_6hax1"]
+[ext_resource type="Texture2D" uid="uid://bkgdhcnb6uosm" path="res://assets/sprites/battle_ui/MainPanel03.png" id="1_6saaw"]
+[ext_resource type="Script" uid="uid://c8tkdsg6km8ii" path="res://src/planets/UI/inventory_ui.gd" id="1_rn7c5"]
+[ext_resource type="FontFile" uid="uid://bon376t0ijvnn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="2_rn7c5"]
+[ext_resource type="FontFile" uid="uid://0w30vavp6xxl" path="res://assets/fonts/PixeloidSans.ttf" id="3_6hax1"]
+[ext_resource type="Texture2D" uid="uid://dp3xt8tw1w8am" path="res://assets/sprites/battle_ui/SelectPanel01.png" id="4_3a3of"]
+[ext_resource type="Texture2D" uid="uid://dbr4vn6sj7gjq" path="res://assets/sprites/battle_ui/SelectPanel02.png" id="5_lqwy3"]
+[ext_resource type="Texture2D" uid="uid://c7lp38553hjou" path="res://assets/sprites/battle_ui/SelectPanel03.png" id="6_w1ben"]
+
+[sub_resource type="Theme" id="Theme_rn7c5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fpu1w"]
+texture = ExtResource("1_6saaw")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qm2pv"]
+texture = ExtResource("4_3a3of")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2rcbg"]
+texture = ExtResource("5_lqwy3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j4lfr"]
+texture = ExtResource("6_w1ben")
+
+[node name="InventoryUI" type="Control" unique_id=1028348970]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_6hax1")
+script = ExtResource("1_rn7c5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1391628557]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=17713665]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.5
+offset_top = -147.5
+offset_right = 165.5
+offset_bottom = 147.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_rn7c5")
+theme_override_styles/panel = SubResource("StyleBoxTexture_fpu1w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=1619292298]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=227139618]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_rn7c5")
+theme_override_font_sizes/font_size = 32
+text = "---INVENTORY---"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=613357611]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme = ExtResource("1_6hax1")
+
+[node name="ItemList" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/ScrollContainer" unique_id=33416865]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DescriptionLabel" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1749032430]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6hax1")
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=632543760]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6hax1")
+theme_override_styles/normal = SubResource("StyleBoxTexture_qm2pv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2rcbg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j4lfr")
+text = "Close [I]"

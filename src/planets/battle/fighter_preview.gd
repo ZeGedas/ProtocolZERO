@@ -109,5 +109,9 @@ func die():
 	defeated.emit(self)
 	
 	var tween = create_tween()
-	tween.tween_property(self, "modulate:a", 0, 0.5)
-	tween.tween_callback(queue_free)
+	
+	if fighter_data and fighter_data.is_player:
+		tween.tween_property(self, "modulate", Color(0.4, 0.4, 0.4, 0.3), 0.5)
+	else:
+		tween.tween_property(self, "modulate:a", 0, 0.5)
+		tween.tween_callback(queue_free)

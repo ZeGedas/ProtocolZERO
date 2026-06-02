@@ -1,8 +1,13 @@
 extends Node
 
 var party_data = {}
-
 var active_party: Array[String] = ["Remus", "Gamma"]
+var credits: int = 0
+
+var level_up_queue: Array[Dictionary] = []
+
+signal character_level_up(char_name: String, new_level: int)
+signal level_up_choice_ready()
 
 func _ready() -> void:
 	register_member(load("res://src/planets/abilities/characters/remus_stats.tres"))
@@ -11,6 +16,9 @@ func _ready() -> void:
 func register_member(stats: CharacterStats):
 	if stats and not party_data.has(stats.name):
 		party_data[stats.name] = {
+			"level": stats.base_level,
+			"current_xp": 0,
+			"xp_to_next_level": stats.base_xp_to_next,
 			"current_hp": stats.max_hp,
 			"current_ap": stats.max_ap,
 			"stats": stats
@@ -21,9 +29,68 @@ func update_member_stats(char_name: String, new_hp: int, new_ap: int):
 		party_data[char_name].current_hp = new_hp
 		party_data[char_name].current_ap = new_ap
 
-# IŠKVIETIMAS SIUŽETE: Kai prie tavęs prisijungia naujas narys (pvz., PartyManager.add_member_to_party("Gamma"))
+func award_battle_rewards(xp_amount: int, credits_amount: int) -> void:
+	credits += credits_amount
+	print("\n--- KOVOS PERGALĖ: +", xp_amount, " XP, +", credits_amount, " Kreditų ---")
+	print("Viso pinigų: ", credits)
+	
+	for char_name in active_party:
+		if party_data.has(char_name):
+			_gain_xp(char_name, xp_amount)
+
+func award_defeat_rewards(xp_amount: int) -> void:
+	print("\n--- KOVOS PRALAIMĖJIMAS: Paguodos +", xp_amount, " XP ---")
+	for char_name in active_party:
+		if party_data.has(char_name):
+			_gain_xp(char_name, xp_amount)
+
+func _gain_xp(char_name: String, amount: int) -> void:
+	var data = party_data[char_name]
+	data["current_xp"] += amount
+	print(char_name, " XP: ", data["current_xp"], "/", data["xp_to_next_level"])
+	
+	while data["current_xp"] >= data["xp_to_next_level"]:
+		data["current_xp"] -= data["xp_to_next_level"]
+		data["level"] += 1
+		
+		data["xp_to_next_level"] = int(data["xp_to_next_level"] * 1.25)
+		
+		var stats = data["stats"]
+		stats.max_hp += 15
+		data["current_hp"] = stats.max_hp
+		
+		print("⭐ LEVEL UP! ", char_name, " pasiekė ", data["level"], " lygį! Max HP: ", stats.max_hp)
+		
+		_check_automatic_ability_unlocks(char_name, data["level"])
+		
+		if data["level"] in [5, 10, 15]:
+			level_up_queue.append({ "char_name": char_name, "level": data["level"] })
+		
+		character_level_up.emit(char_name, data["level"])
+	
+	if level_up_queue.size() > 0:
+		level_up_choice_ready.emit()
+
+func _check_automatic_ability_unlocks(char_name: String, current_level: int) -> void:
+	var stats = party_data[char_name].stats
+	
+	if current_level in [5, 10, 15]: return
+	
+	if "level_unlocks" in stats and stats.level_unlocks.has(current_level):
+		var new_ability = stats.level_unlocks[current_level]
+		if not new_ability in stats.abilities:
+			stats.abilities.append(new_ability)
+			print("🔥 ", char_name, " automatiškai išmoko sugebėjimą: ", new_ability.name, "!")
+
+func learn_ability(char_name: String, ability: Ability):
+	if party_data.has(char_name):
+		var stats = party_data[char_name].stats
+		if not ability in stats.abilities:
+			stats.abilities.append(ability)
+			print("🎉 ", char_name, " sėkmingai pasirinko ir išmoko: ", ability.name)
+
 func add_member_to_party(char_name: String) -> void:
-	if active_party.has(char_name): return # Kad nepridėtume dvigubai
+	if active_party.has(char_name): return 
 	
 	var path = ""
 	if char_name == "Gamma":
@@ -38,7 +105,6 @@ func add_member_to_party(char_name: String) -> void:
 			active_party.append(char_name)
 			print(char_name, " prisijungė prie komandos!")
 			
-			# Atnaujiname sekėjus žemėlapyje realiu laiku
 			var player = get_tree().current_scene.find_child("Player", true, false)
 			if player and player.has_method("spawn_party_followers"):
 				player.spawn_party_followers()

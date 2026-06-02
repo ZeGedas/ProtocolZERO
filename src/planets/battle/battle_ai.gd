@@ -68,14 +68,20 @@ func _get_tactical_ally(enemies: Array) -> Node2D:
 
 #NSO PRIVATE
 func _logic_nso_private(attacker: Node2D, target: Node2D) -> void:
-	print(attacker.fighter_data.name, " naudoja Pulsar Pistol -> ", target.fighter_data.name)
 	var damage = randi_range(10, 15)
+	if target.fighter_data.get("is_guarding", false):
+		damage = int(damage / 2)
+		print("Guarding ")
+	print(attacker.fighter_data.name, " naudoja Pulsar Pistol -> ", target.fighter_data.name)
 	target.take_damage(damage)
 
 #NSO SERGEANT
 func _logic_nso_sergeant(attacker: Node2D, target: Node2D) -> void:
-	print(attacker.fighter_data.name, " naudoja Pulsar Rifle -> ", target.fighter_data.name)
 	var damage = randi_range(20, 30)
+	if target.fithter_data.get("is_guarding", false):
+		damage = int(damage / 2)
+		print("Guarding ")
+	print(attacker.fighter_data.name, " naudoja Pulsar Rifle -> ", target.fighter_data.name)
 	target.take_damage(damage)
 
 #NSO SUPPORT
@@ -89,5 +95,8 @@ func _logic_nso_support(attacker: Node2D, players: Array, enemies: Array) -> voi
 	else:
 		var target = _get_tactical_target(players)
 		if target:
-			print(attacker.fighter_data.name, " neturi ko gydyti, atakuoja -> ", target.fighter_data.name)
-			target.take_damage(8)
+			var damage = 8
+			if target.fighter_data.get("is_guarding", false):
+				damage = int(damage / 2)
+			print(attacker.fighter_data.name, " atakuoja -> ", target.fighter_data.name, " (Žala: ", damage, ")")
+			target.take_damage(damage)
