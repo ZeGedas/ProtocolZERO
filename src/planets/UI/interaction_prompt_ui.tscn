@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cjfdt3lsv2gml"]
+
+[ext_resource type="Script" uid="uid://ckevpefjso8gh" path="res://src/planets/UI/interaction_prompt_ui.gd" id="1_h4kfn"]
+[ext_resource type="FontFile" uid="uid://0w30vavp6xxl" path="res://assets/fonts/PixeloidSans.ttf" id="1_jstfh"]
+
+[node name="InteractionPromptUI" type="CanvasLayer" unique_id=970880873]
+script = ExtResource("1_h4kfn")
+
+[node name="Control" type="Control" parent="." unique_id=4135942]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Control" unique_id=1923883063]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_jstfh")

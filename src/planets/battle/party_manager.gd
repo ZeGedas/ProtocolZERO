@@ -8,6 +8,7 @@ var level_up_queue: Array[Dictionary] = []
 
 signal character_level_up(char_name: String, new_level: int)
 signal level_up_choice_ready()
+signal party_data_changed()
 
 func _ready() -> void:
 	register_member(load("res://src/planets/abilities/characters/remus_stats.tres"))
@@ -28,6 +29,13 @@ func update_member_stats(char_name: String, new_hp: int, new_ap: int):
 	if party_data.has(char_name):
 		party_data[char_name].current_hp = new_hp
 		party_data[char_name].current_ap = new_ap
+		party_data_changed.emit()
+
+func update_party_state(new_party_stats: Dictionary):
+	for char_name in new_party_stats:
+		if party_data.has(char_name):
+			party_data[char_name].current_hp = new_party_stats[char_name].hp
+			party_data[char_name].current_ap = new_party_stats[char_name].ap
 
 func award_battle_rewards(xp_amount: int, credits_amount: int) -> void:
 	credits += credits_amount
@@ -37,6 +45,8 @@ func award_battle_rewards(xp_amount: int, credits_amount: int) -> void:
 	for char_name in active_party:
 		if party_data.has(char_name):
 			_gain_xp(char_name, xp_amount)
+			
+	party_data_changed.emit()
 
 func award_defeat_rewards(xp_amount: int) -> void:
 	print("\n--- KOVOS PRALAIMĖJIMAS: Paguodos +", xp_amount, " XP ---")
@@ -47,7 +57,6 @@ func award_defeat_rewards(xp_amount: int) -> void:
 func _gain_xp(char_name: String, amount: int) -> void:
 	var data = party_data[char_name]
 	data["current_xp"] += amount
-	print(char_name, " XP: ", data["current_xp"], "/", data["xp_to_next_level"])
 	
 	while data["current_xp"] >= data["xp_to_next_level"]:
 		data["current_xp"] -= data["xp_to_next_level"]
@@ -59,7 +68,6 @@ func _gain_xp(char_name: String, amount: int) -> void:
 		stats.max_hp += 15
 		data["current_hp"] = stats.max_hp
 		
-		print("⭐ LEVEL UP! ", char_name, " pasiekė ", data["level"], " lygį! Max HP: ", stats.max_hp)
 		
 		_check_automatic_ability_unlocks(char_name, data["level"])
 		
@@ -70,6 +78,8 @@ func _gain_xp(char_name: String, amount: int) -> void:
 	
 	if level_up_queue.size() > 0:
 		level_up_choice_ready.emit()
+	
+	party_data_changed.emit()
 
 func _check_automatic_ability_unlocks(char_name: String, current_level: int) -> void:
 	var stats = party_data[char_name].stats

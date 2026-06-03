@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cenm2h3hifjin"]
+
+[ext_resource type="Theme" uid="uid://p76qcpt1nb1e" path="res://src/planets/UI/theme.tres" id="1_1v7te"]
+[ext_resource type="Texture2D" uid="uid://dp3xt8tw1w8am" path="res://assets/sprites/battle_ui/SelectPanel01.png" id="2_fa12u"]
+[ext_resource type="Script" uid="uid://bt5f1i4dag2er" path="res://src/planets/UI/character_card.gd" id="2_tpj5u"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5djym"]
+texture = ExtResource("2_fa12u")
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fa12u"]
+bg_color = Color(0.82191056, 2.623126e-06, 7.70092e-07, 1)
+
+[node name="CharacterCard" type="PanelContainer" unique_id=1006094487]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 62.0
+theme = ExtResource("1_1v7te")
+theme_override_styles/panel = SubResource("StyleBoxTexture_5djym")
+script = ExtResource("2_tpj5u")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1478395535]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=155478914]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=638326822]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLevelLabel" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=52771469]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="HBoxContainer/VBoxContainer" unique_id=1636737042]
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_fa12u")
+show_percentage = false
+
+[node name="APLabel" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1286562817]
+layout_mode = 2

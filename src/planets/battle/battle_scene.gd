@@ -19,7 +19,7 @@ extends Node2D
 @onready var items_button = $CanvasLayer/BattleHUD/MarginContainer/MainHBox/ItemsButton
 @onready var inventory_ui = $InventoryUI
 
-@onready var ability_selection_ui = $AbilitySelectonUI
+@onready var ability_selection_ui = $AbilitySelectionUI
 
 var player_fighters = []
 var enemy_fighters = []
@@ -348,35 +348,82 @@ func check_battle_status():
 	return false
 
 func win_battle():
+	var final_stats = {}
 	for p in player_fighters:
 		if is_instance_valid(p):
-			PartyManager.update_member_stats(p.fighter_data.name, p.hp_bar.value if "hp_bar" in p else p.fighter_data.current_hp, 0)
+			final_stats[p.fighter_data.name] = { 
+				"hp": p.fighter_data.current_hp, 
+				"ap": p.fighter_data.current_ap 
+			}
+
+	PartyManager.update_party_state(final_stats)
 	
+	await SceneManager.fade_to_black(0.4)
+	$CanvasLayer/BattleHUD.hide()
+	$CanvasLayer/MarginContainer/TurnOrderList.hide()
+	
+	for fighter in player_fighters + enemy_fighters:
+		if is_instance_valid(fighter): 
+			fighter.hide()
+
 	var xp_gained = randi_range(50, 85)
 	var credits_gained = randi_range(20, 50)
-	
 	PartyManager.award_battle_rewards(xp_gained, credits_gained)
-	show_moral_choice_ui(xp_gained, credits_gained)
+	
+	_setup_moral_choice_elements(xp_gained, credits_gained)
+	
+	await SceneManager.fade_from_black(0.4)
 
 func lose_battle():
-	for p in player_fighters: 
+	$CanvasLayer/BattleHUD.hide()
+	$CanvasLayer/MarginContainer/TurnOrderList.hide()
+
+	var defeat_stats = {}
+	for p in player_fighters:
 		if is_instance_valid(p):
-			PartyManager.update_member_stats(p.fighter_data.name, 1, 0)
+			defeat_stats[p.fighter_data.name] = { "hp": 1, "ap": 0 }
+	
+	PartyManager.update_party_state(defeat_stats)
 	
 	PartyManager.award_defeat_rewards(20)
+	
 	BattleManager.report_defeat()
 	
+	for fighter in player_fighters:
+		if is_instance_valid(fighter):
+			fighter.hide()
+	
 	await get_tree().create_timer(1.5).timeout
+	
 	_check_and_trigger_level_ups()
+
+func _setup_moral_choice_elements(xp_gained: int, credits_gained: int):
+	var enemy_count = enemy_fighters.size()
+	if enemy_count == 0:
+		enemy_count = BattleManager.enemy_team.size()
+	
+	var desc_label = $CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer/Label2
+	if desc_label:
+		desc_label.text = "Gained: +" + str(xp_gained) + " XP and " + str(credits_gained) + " Credits.\n\nDecide the fate of the NSO remnants..."
+	
+	moral_choice_ui.modulate.a = 1.0
+	moral_choice_ui.show()
+	
+	if spare_button.pressed.is_connected(_on_spare_pressed): spare_button.pressed.disconnect(_on_spare_pressed)
+	if kill_button.pressed.is_connected(_on_kill_pressed): kill_button.pressed.disconnect(_on_kill_pressed)
+	
+	spare_button.pressed.connect(_on_spare_pressed.bind(enemy_count))
+	kill_button.pressed.connect(_on_kill_pressed.bind(enemy_count))
+
+# --- PATRAUKLI MIGRACIJOS IR PEREIDAMUMO LOGIKA ---
 
 func _check_and_trigger_level_ups():
 	if PartyManager.level_up_queue.size() == 0:
-		print("DEBUG_LEVEL_UP: No level ups in queue, leaving battle.")
-		get_tree().change_scene_to_file(BattleManager.return_scene)
+		print("DEBUG_LEVEL_UP: No level ups in queue, leaving battle via SceneManager.")
+		SceneManager.change_scene(BattleManager.return_scene)
 		return
 		
 	if is_instance_valid(ability_selection_ui):
-		# Svarbu: atjungiame seną signalą, jei toks buvo, kad nesidubliuotų
 		if ability_selection_ui.ability_selected.is_connected(_on_character_chosen_ability):
 			ability_selection_ui.ability_selected.disconnect(_on_character_chosen_ability)
 		
@@ -386,8 +433,8 @@ func _check_and_trigger_level_ups():
 
 func _process_next_level_up():
 	if PartyManager.level_up_queue.size() == 0:
-		print("DEBUG_LEVEL_UP: All level ups processed, changing scene.")
-		get_tree().change_scene_to_file(BattleManager.return_scene)
+		print("DEBUG_LEVEL_UP: All level ups processed, changing scene via SceneManager.")
+		SceneManager.change_scene(BattleManager.return_scene)
 		return
 		
 	var choice = PartyManager.level_up_queue[0]
@@ -402,7 +449,10 @@ func _process_next_level_up():
 	if available_pool.size() > 0:
 		if is_instance_valid(ability_selection_ui):
 			print("DEBUG_LEVEL_UP: Showing UI for ", char_name)
+			var tween = create_tween()
+			tween.tween_property(ability_selection_ui, "modulate:a", 0.0, 0.0)
 			ability_selection_ui.setup_selection(char_name, level, available_pool)
+			tween.tween_property(ability_selection_ui, "modulate:a", 1.0, 0.3) 
 		else:
 			print("DEBUG_LEVEL_UP: ERROR - ability_selection_ui invalid!")
 			PartyManager.level_up_queue.pop_front()
@@ -416,27 +466,12 @@ func _on_character_chosen_ability(char_name: String, chosen_ability: Ability):
 	print("DEBUG_LEVEL_UP: Character ", char_name, " chose ability: ", chosen_ability.name)
 	PartyManager.learn_ability(char_name, chosen_ability)
 	
+	var tween = create_tween()
+	tween.tween_property(ability_selection_ui, "modulate:a", 0.0, 0.2)
+	await tween.finished
+	
 	PartyManager.level_up_queue.pop_front()
-	
 	_process_next_level_up()
-
-func show_moral_choice_ui(xp_gained: int = 0, credits_gained: int = 0):
-	var enemy_count = enemy_fighters.size()
-	if enemy_count == 0:
-		enemy_count = BattleManager.enemy_team.size()
-	
-	var desc_label = $CanvasLayer/MoralChoiceUI/PanelContainer/VBoxContainer/Label2
-	
-	if desc_label:
-		desc_label.text = "Gained: +" + str(xp_gained) + " XP and " + str(credits_gained) + " Credits.\n\nDecide the fate of the NSO remnants..."
-	
-	moral_choice_ui.show()
-	
-	if spare_button.pressed.is_connected(_on_spare_pressed): spare_button.pressed.disconnect(_on_spare_pressed)
-	if kill_button.pressed.is_connected(_on_kill_pressed): kill_button.pressed.disconnect(_on_kill_pressed)
-	
-	spare_button.pressed.connect(_on_spare_pressed.bind(enemy_count))
-	kill_button.pressed.connect(_on_kill_pressed.bind(enemy_count))
 
 func _on_spare_pressed(enemy_count: int):
 	BattleManager.total_enemies_spared += enemy_count
@@ -449,16 +484,16 @@ func _on_kill_pressed(enemy_count: int):
 	finish_battle_migration()
 	
 func finish_battle_migration():
-	var tween = create_tween()
-	tween.tween_property(moral_choice_ui, "modulate:a", 0.0, 0.4)
-	
 	BattleManager.report_victory()
 	
-	await tween.finished
-	
+	await SceneManager.fade_to_black(0.3)
 	moral_choice_ui.hide()
 	
-	_check_and_trigger_level_ups()
+	if PartyManager.level_up_queue.size() == 0:
+		_check_and_trigger_level_ups()
+	else:
+		_check_and_trigger_level_ups()
+		await SceneManager.fade_from_black(0.3)
 
 func _restore_player_turn_ui():
 	var active_fighter = turn_manager.turn_queue[0] if turn_manager.turn_queue.size() > 0 else null

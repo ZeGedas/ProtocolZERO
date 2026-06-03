@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dk1ts4xs2c6c8"]
+
+[ext_resource type="Script" uid="uid://dmcnu8voggo6m" path="res://src/planets/NPC/shop_npc.gd" id="1_pyx0r"]
+[ext_resource type="Texture2D" uid="uid://bogoi1r1t1ixc" path="res://assets/sprites/characters/Shopkeeper.png" id="2_pyx0r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pyx0r"]
+radius = 55.0
+height = 110.0
+
+[node name="ShopNPC" type="Area2D" unique_id=351735668]
+collision_layer = 3
+collision_mask = 65535
+script = ExtResource("1_pyx0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2006022021]
+shape = SubResource("CapsuleShape2D_pyx0r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1116213294]
+texture = ExtResource("2_pyx0r")

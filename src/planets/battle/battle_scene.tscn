@@ -78,24 +78,24 @@ texture = SubResource("GradientTexture2D_vk14u")
 [node name="PlayerPositions" type="Node2D" parent="." unique_id=2100765872]
 
 [node name="Pos1" type="Marker2D" parent="PlayerPositions" unique_id=875254201]
-position = Vector2(158, 305)
+position = Vector2(198, 379)
 
 [node name="Pos2" type="Marker2D" parent="PlayerPositions" unique_id=719926771]
-position = Vector2(157, 433)
+position = Vector2(78, 214)
 
 [node name="Pos3" type="Marker2D" parent="PlayerPositions" unique_id=783638905]
-position = Vector2(154, 168)
+position = Vector2(302, 223)
 
 [node name="EnemyPositions" type="Node2D" parent="." unique_id=1628041593]
 
 [node name="Pos0" type="Marker2D" parent="EnemyPositions" unique_id=318467851]
-position = Vector2(836, 414)
+position = Vector2(848, 355)
 
 [node name="Pos1" type="Marker2D" parent="EnemyPositions" unique_id=371306622]
-position = Vector2(1040, 412)
+position = Vector2(1052, 353)
 
 [node name="Pos2" type="Marker2D" parent="EnemyPositions" unique_id=1859348933]
-position = Vector2(933, 289)
+position = Vector2(945, 230)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=248796287]
 
@@ -246,5 +246,5 @@ script = ExtResource("7_ff1sw")
 
 [node name="InventoryUI" parent="." unique_id=1028348970 instance=ExtResource("13_vk14u")]
 
-[node name="AbilitySelectonUI" parent="." unique_id=568828269 instance=ExtResource("14_3o5q8")]
+[node name="AbilitySelectionUI" parent="." unique_id=568828269 instance=ExtResource("14_3o5q8")]
 visible = false

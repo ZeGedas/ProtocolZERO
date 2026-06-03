@@ -5,6 +5,9 @@ extends CharacterBody2D
 @export var fight_scene_path: String = "res://src/planets/battle/battle_scene.tscn"
 @export var combat_group: EnemyGroup
 
+@onready var anim_player = $AnimationPlayer
+@onready var sprite = $Sprite2D
+
 @onready var wander_timer = $WanderTimer
 @onready var encounter_zone = $EncounterZone
 
@@ -31,21 +34,49 @@ func _physics_process(delta: float) -> void:
 		if is_moving:
 			var direction = global_position.direction_to(target_position)
 			velocity = direction * speed
+			update_animation(direction)
 			if global_position.distance_to(target_position) < 2.0:
 				_stop_moving()
 			move_and_slide()
 		else:
 			velocity = Vector2.ZERO
+			anim_player.pause()
 		return
 
 	if is_moving:
 		var direction = global_position.direction_to(target_position)
 		velocity = direction * speed
+		update_animation(direction)
 		if global_position.distance_to(target_position) < 2.0:
 			_stop_moving()
 		move_and_slide()
 	else:
 		velocity = Vector2.ZERO
+		anim_player.pause()
+
+func update_animation(direction: Vector2):
+	var angle = direction.angle()
+	var anim = ""
+
+	if angle > -PI/8 and angle <= PI/8:
+		anim = "walk_right"
+	elif angle > PI/8 and angle <= 3*PI/8:
+		anim = "walk_down_right"
+	elif angle > 3*PI/8 and angle <= 5*PI/8:
+		anim = "walk_down"
+	elif angle > 5*PI/8 and angle <= 7*PI/8:
+		anim = "walk_down_left"
+	elif angle > 7*PI/8 or angle <= -7*PI/8:
+		anim = "walk_left"
+	elif angle > -7*PI/8 and angle <= -5*PI/8:
+		anim = "walk_up_left"
+	elif angle > -5*PI/8 and angle <= -3*PI/8:
+		anim = "walk_up"
+	elif angle > -3*PI/8 and angle <= -PI/8:
+		anim = "walk_up_right"
+
+	if anim_player.current_animation != anim or not anim_player.is_playing():
+		anim_player.play(anim)
 
 func _set_new_target() -> void:
 	var angle = randf() * TAU

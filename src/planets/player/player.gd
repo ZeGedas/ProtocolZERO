@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var acceleration: float = 1500.0
 @export var friction: float = 1200.0
 
+@onready var anim_player = $AnimationPlayer
 @onready var sprite = $Sprite2D 
 
 var position_history: Array[Vector2] = []
@@ -15,7 +16,7 @@ func _ready() -> void:
 	
 	if BattleManager.is_encounter_on_cooldown:
 		trigger_invincibility_visual()
-		
+	
 	spawn_party_followers()
 
 func _physics_process(delta: float) -> void:
@@ -23,17 +24,43 @@ func _physics_process(delta: float) -> void:
 	
 	if input_vector != Vector2.ZERO:
 		velocity = velocity.move_toward(input_vector * speed, acceleration * delta)
-		if input_vector.x > 0: sprite.flip_h = false
-		elif input_vector.x < 0: sprite.flip_h = true
+		update_animation(input_vector)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
-	
+		# Sustabdome animaciją ties esamu kadru
+		anim_player.pause()
+		
 	move_and_slide()
 	
 	if velocity != Vector2.ZERO or position_history.size() == 0:
 		position_history.append(global_position)
 		if position_history.size() > MAX_HISTORY:
 			position_history.remove_at(0)
+
+func update_animation(direction: Vector2):
+	var angle = direction.angle()
+	var anim = ""
+
+	if angle > -PI/8 and angle <= PI/8:
+		anim = "walk_right"
+	elif angle > PI/8 and angle <= 3*PI/8:
+		anim = "walk_down_right"
+	elif angle > 3*PI/8 and angle <= 5*PI/8:
+		anim = "walk_down"
+	elif angle > 5*PI/8 and angle <= 7*PI/8:
+		anim = "walk_down_left"
+	elif angle > 7*PI/8 or angle <= -7*PI/8:
+		anim = "walk_left"
+	elif angle > -7*PI/8 and angle <= -5*PI/8:
+		anim = "walk_up_left"
+	elif angle > -5*PI/8 and angle <= -3*PI/8:
+		anim = "walk_up"
+	elif angle > -3*PI/8 and angle <= -PI/8:
+		anim = "walk_up_right"
+
+	# Paleidžiame animaciją, jei ji pasikeitė ARBA buvo sustabdyta (pauzėje)
+	if anim_player.current_animation != anim or not anim_player.is_playing():
+		anim_player.play(anim)
 
 func spawn_party_followers() -> void:
 	for child in get_parent().get_children():

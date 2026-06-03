@@ -6,16 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://b7tjci025fm4j" path="res://src/planets/abilities/ability_card.tscn" id="4_2bcem"]
 [ext_resource type="FontFile" uid="uid://bon376t0ijvnn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="5_s45us"]
 
-[sub_resource type="Gradient" id="Gradient_s45us"]
-offsets = PackedFloat32Array(0.4978903, 1)
-colors = PackedColorArray(0, 0.19607843, 0.2784314, 1, 2.5027991e-06, 0.55395365, 0.6730751, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_eubsl"]
-gradient = SubResource("Gradient_s45us")
-width = 500
-height = 500
-fill_from = Vector2(0.012820513, 0.99572647)
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s45us"]
 texture = ExtResource("3_2bcem")
 texture_margin_left = 20.0
@@ -32,18 +22,6 @@ script = ExtResource("1_nl3h3")
 ability_card_scene = ExtResource("4_2bcem")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=969580482]
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=103909759]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -12.0
-offset_top = -12.0
-offset_right = -12.0
-offset_bottom = -12.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_eubsl")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1417482370]
 custom_minimum_size = Vector2(400, 400)

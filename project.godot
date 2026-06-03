@@ -21,6 +21,8 @@ Events="*uid://cxx46l1g8en2x"
 BattleManager="*uid://csy005pxnee70"
 PartyManager="*uid://cm3qdwy0x5j32"
 InventoryManager="*uid://b8in2j03s8rgi"
+SceneManager="*uid://ypwp3xlputo"
+InteractionPromptUI="*uid://cjfdt3lsv2gml"
 
 [editor]
 

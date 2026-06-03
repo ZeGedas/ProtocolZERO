@@ -22,7 +22,7 @@ func setup_battle(p_team: Array, e_team: Array, back_path: String, enemy_id: Str
 	return_scene = back_path
 	active_enemy_id = enemy_id
 	player_world_position = player_pos
-	get_tree().change_scene_to_file("res://src/planets/battle/battle_scene.tscn")
+	SceneManager.change_scene("res://src/planets/battle/battle_scene.tscn")
 
 func report_victory():
 	if active_enemy_id != "":
