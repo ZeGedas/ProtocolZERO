@@ -31,6 +31,9 @@ func report_victory():
 	start_encounter_cooldown()
 
 func report_defeat():
+	print(BattleManager.active_enemy_id)
+	if BattleManager.active_enemy_id == "zero_event":
+		PartyManager.remove_member_from_party("Syn")
 	active_enemy_id = ""
 	start_encounter_cooldown()
 

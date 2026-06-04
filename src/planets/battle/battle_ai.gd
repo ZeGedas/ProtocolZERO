@@ -4,7 +4,16 @@ class_name BattleAI
 func execute_enemy_turn(attacker: Node2D, players: Array, enemies: Array) -> void:
 	var enemy_name = attacker.fighter_data.name.to_lower()
 	
-	if "private" in enemy_name:
+	if "alpha" in enemy_name:
+		var target = _get_tactical_target(players)
+		if target: _logic_alpha(attacker, players)
+	elif "beta" in enemy_name:
+		var target = _get_tactical_target(players)
+		if target: _logic_beta(attacker, target)
+	elif "gamma" in enemy_name:
+		var target = _get_tactical_target(players)
+		if target: _logic_gamma(attacker, target)
+	elif "private" in enemy_name:
 		var target = _get_tactical_target(players)
 		if target: _logic_nso_private(attacker, target)
 	elif "sergeant" in enemy_name:
@@ -12,12 +21,12 @@ func execute_enemy_turn(attacker: Node2D, players: Array, enemies: Array) -> voi
 		if target: _logic_nso_sergeant(attacker, target)
 	elif "support" in enemy_name:
 		_logic_nso_support(attacker, players, enemies)
+	elif "general zero" in enemy_name: 
+		_logic_general_zero(attacker, players, enemies)
 	else:
 		var target = _get_tactical_target(players)
 		if target: _logic_nso_private(attacker, target)
 
-# 60% tikimybė, kad puls silpniausią (mažiausiai HP turintį) žaidėją
-# 40% tikimybė, kad puls visiškai atsitiktinį gyvą žaidėją
 func _get_tactical_target(players: Array) -> Node2D:
 	var alive_players = []
 	for p in players:
@@ -37,8 +46,6 @@ func _get_tactical_target(players: Array) -> Node2D:
 	else:
 		return alive_players[randi() % alive_players.size()]
 
-# 70% tikimybė gydyti tą, kurio HP procentas mažiausias
-# 30% tikimybė gydyti bet kurį kitą sužeistą draugą (kurio HP < 100%)
 func _get_tactical_ally(enemies: Array) -> Node2D:
 	var injured_allies = []
 	var lowest_hp_ally = null
@@ -57,7 +64,6 @@ func _get_tactical_ally(enemies: Array) -> Node2D:
 	
 	var roll = randi_range(1, 100)
 	
-	# Jei yra labai kritinė būklė, ignoruojam tikimybes ir gelbėjam jį
 	if lowest_hp_pct < 0.3:
 		return lowest_hp_ally
 		
@@ -66,30 +72,52 @@ func _get_tactical_ally(enemies: Array) -> Node2D:
 	else:
 		return injured_allies[randi() % injured_allies.size()]
 
-#NSO PRIVATE
+func _logic_general_zero(attacker: Node2D, players: Array, enemies: Array) -> void:
+	var roll = randi_range(1, 100)
+	
+	if roll <= 30:
+		for p in players:
+			if is_instance_valid(p) and p.fighter_data.current_hp > 0:
+				p.take_damage(randi_range(20, 25))
+	else:
+		var target = _get_tactical_target(players)
+		if target:
+			var damage = randi_range(40, 50)
+			target.take_damage(damage)
+
+func _logic_alpha(attacker: Node2D, players: Array) -> void:
+	for p in players:
+		if is_instance_valid(p) and p.fighter_data.current_hp > 0:
+			p.take_damage(randi_range(15, 20))
+
+func _logic_beta(attacker: Node2D, target: Node2D) -> void:
+	var damage = randi_range(35, 45)
+	if target.fighter_data.get("is_guarding", false):
+		damage = int(damage / 2)
+	target.take_damage(damage)
+
+func _logic_gamma(attacker: Node2D, target: Node2D) -> void:
+	var damage = randi_range(25, 30)
+	if target.fighter_data.get("is_guarding", false):
+		damage = int(damage / 2)
+	target.take_damage(damage)
+
 func _logic_nso_private(attacker: Node2D, target: Node2D) -> void:
 	var damage = randi_range(10, 15)
 	if target.fighter_data.get("is_guarding", false):
 		damage = int(damage / 2)
-		print("Guarding ")
-	print(attacker.fighter_data.name, " naudoja Pulsar Pistol -> ", target.fighter_data.name)
 	target.take_damage(damage)
 
-#NSO SERGEANT
 func _logic_nso_sergeant(attacker: Node2D, target: Node2D) -> void:
 	var damage = randi_range(20, 30)
-	if target.fithter_data.get("is_guarding", false):
+	if target.fighter_data.get("is_guarding", false):
 		damage = int(damage / 2)
-		print("Guarding ")
-	print(attacker.fighter_data.name, " naudoja Pulsar Rifle -> ", target.fighter_data.name)
 	target.take_damage(damage)
 
-#NSO SUPPORT
 func _logic_nso_support(attacker: Node2D, players: Array, enemies: Array) -> void:
 	var ally_to_heal = _get_tactical_ally(enemies)
 	
 	if ally_to_heal:
-		print(attacker.fighter_data.name, " taktiniu sprendimu gydo ", ally_to_heal.fighter_data.name)
 		var heal_amount = randi_range(15, 25)
 		ally_to_heal.heal(heal_amount)
 	else:
@@ -98,5 +126,4 @@ func _logic_nso_support(attacker: Node2D, players: Array, enemies: Array) -> voi
 			var damage = 8
 			if target.fighter_data.get("is_guarding", false):
 				damage = int(damage / 2)
-			print(attacker.fighter_data.name, " atakuoja -> ", target.fighter_data.name, " (Žala: ", damage, ")")
 			target.take_damage(damage)

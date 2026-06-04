@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cum6bn2637co6"]
 
 [ext_resource type="PackedScene" uid="uid://cdlh8mxscseb3" path="res://src/space/ship/PlayerShip.tscn" id="1_as727"]
+[ext_resource type="Script" uid="uid://yec3ryhq7yu1" path="res://src/space/space_view.gd" id="1_d8gg0"]
 [ext_resource type="Texture2D" uid="uid://627v7tudkxbu" path="res://assets/sprites/Space Background1.png" id="2_as727"]
 [ext_resource type="Texture2D" uid="uid://bq6fa8hwuy10l" path="res://assets/sprites/Space Background.png" id="2_ta0fd"]
 [ext_resource type="PackedScene" uid="uid://cceij4iayt6t5" path="res://src/space/environment/star.tscn" id="3_740vr"]
@@ -15,8 +16,11 @@
 [ext_resource type="Resource" uid="uid://dupae6ijkn18f" path="res://src/space/core/PlanetsData/MeridianData.tres" id="10_26qgv"]
 [ext_resource type="PackedScene" uid="uid://4i644i155mpo" path="res://src/space/ui/InteractionPrompt.tscn" id="12_5xskm"]
 [ext_resource type="Resource" uid="uid://d15rg706dg1u2" path="res://src/space/core/PlanetsData/XeroxData.tres" id="13_vggnc"]
+[ext_resource type="PackedScene" uid="uid://c1byj8mukvp6u" path="res://src/planets/UI/menu_ui.tscn" id="16_vggnc"]
+[ext_resource type="PackedScene" uid="uid://cku73kwi0t8s6" path="res://src/planets/UI/dialog_box.tscn" id="18_ta0fd"]
 
 [node name="SpaceView" type="Node2D" unique_id=462124361]
+script = ExtResource("1_d8gg0")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1558240059]
 
@@ -86,3 +90,8 @@ planets = [NodePath("../Orbits/XeroxOrbit/PlanetXerox"), NodePath("../Orbits/Mer
 [node name="PlayerShip" parent="." unique_id=145354486 instance=ExtResource("1_as727")]
 top_level = true
 position = Vector2(265, 223)
+
+[node name="MenuUI" parent="." unique_id=1122430912 instance=ExtResource("16_vggnc")]
+is_main_menu = false
+
+[node name="DialogBox" parent="." unique_id=1583081540 instance=ExtResource("18_ta0fd")]

@@ -23,6 +23,10 @@ PartyManager="*uid://cm3qdwy0x5j32"
 InventoryManager="*uid://b8in2j03s8rgi"
 SceneManager="*uid://ypwp3xlputo"
 InteractionPromptUI="*uid://cjfdt3lsv2gml"
+InputManager="*uid://bie5fxx6opfs7"
+SaveManager="*uid://cjeh5rei4uya7"
+DialogManager="*uid://fbbctys71w01"
+StoryManager="*uid://c652p542obyq8"
 
 [editor]
 
@@ -68,8 +72,10 @@ ui_inventory={
 
 [layer_names]
 
-2d_physics/layer_1="Terrain"
+2d_physics/layer_1="BGLayer"
 2d_physics/layer_2="Player"
+2d_physics/layer_3="CollisionLayer"
+2d_physics/layer_4="FGLayer"
 
 [physics]
 

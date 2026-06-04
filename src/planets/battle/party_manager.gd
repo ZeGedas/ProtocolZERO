@@ -1,7 +1,7 @@
 extends Node
 
 var party_data = {}
-var active_party: Array[String] = ["Remus", "Gamma"]
+var active_party: Array[String] = ["Remus", "Syn"]
 var credits: int = 0
 
 var level_up_queue: Array[Dictionary] = []
@@ -12,7 +12,7 @@ signal party_data_changed()
 
 func _ready() -> void:
 	register_member(load("res://src/planets/abilities/characters/remus_stats.tres"))
-	register_member(load("res://src/planets/abilities/characters/gamma_stats.tres"))
+	register_member(load("res://src/planets/abilities/characters/syn_stats.tres"))
 
 func register_member(stats: CharacterStats):
 	if stats and not party_data.has(stats.name):
@@ -39,8 +39,6 @@ func update_party_state(new_party_stats: Dictionary):
 
 func award_battle_rewards(xp_amount: int, credits_amount: int) -> void:
 	credits += credits_amount
-	print("\n--- KOVOS PERGALĖ: +", xp_amount, " XP, +", credits_amount, " Kreditų ---")
-	print("Viso pinigų: ", credits)
 	
 	for char_name in active_party:
 		if party_data.has(char_name):
@@ -49,7 +47,6 @@ func award_battle_rewards(xp_amount: int, credits_amount: int) -> void:
 	party_data_changed.emit()
 
 func award_defeat_rewards(xp_amount: int) -> void:
-	print("\n--- KOVOS PRALAIMĖJIMAS: Paguodos +", xp_amount, " XP ---")
 	for char_name in active_party:
 		if party_data.has(char_name):
 			_gain_xp(char_name, xp_amount)
@@ -90,14 +87,12 @@ func _check_automatic_ability_unlocks(char_name: String, current_level: int) -> 
 		var new_ability = stats.level_unlocks[current_level]
 		if not new_ability in stats.abilities:
 			stats.abilities.append(new_ability)
-			print("🔥 ", char_name, " automatiškai išmoko sugebėjimą: ", new_ability.name, "!")
 
 func learn_ability(char_name: String, ability: Ability):
 	if party_data.has(char_name):
 		var stats = party_data[char_name].stats
 		if not ability in stats.abilities:
 			stats.abilities.append(ability)
-			print("🎉 ", char_name, " sėkmingai pasirinko ir išmoko: ", ability.name)
 
 func add_member_to_party(char_name: String) -> void:
 	if active_party.has(char_name): return 
@@ -121,3 +116,19 @@ func add_member_to_party(char_name: String) -> void:
 
 func get_active_party_names() -> Array:
 	return active_party
+
+func remove_member_from_party(char_name: String) -> void:
+	if active_party.has(char_name):
+		active_party.erase(char_name)
+		print(char_name, " paliko komandą.")
+		
+		var player = get_tree().current_scene.find_child("Player", true, false)
+		if player and player.has_method("spawn_party_followers"):
+			player.spawn_party_followers()
+		
+		party_data_changed.emit()
+
+func get_remus_level() -> int:
+	if party_data.has("Remus"):
+		return party_data["Remus"]["level"]
+	return 0

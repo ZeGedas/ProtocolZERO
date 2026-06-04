@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dbr4vn6sj7gjq" path="res://assets/sprites/battle_ui/SelectPanel02.png" id="9_1fu06"]
 [ext_resource type="PackedScene" uid="uid://y1vlhjtfqah4" path="res://src/planets/UI/inventory_ui.tscn" id="13_vk14u"]
 [ext_resource type="PackedScene" uid="uid://bqb3gnkohpp0u" path="res://src/planets/UI/ability_selecton_ui.tscn" id="14_3o5q8"]
+[ext_resource type="PackedScene" uid="uid://cku73kwi0t8s6" path="res://src/planets/UI/dialog_box.tscn" id="15_brw44"]
 
 [sub_resource type="Gradient" id="Gradient_1fu06"]
 interpolation_mode = 2
@@ -248,3 +249,5 @@ script = ExtResource("7_ff1sw")
 
 [node name="AbilitySelectionUI" parent="." unique_id=568828269 instance=ExtResource("14_3o5q8")]
 visible = false
+
+[node name="DialogBox" parent="." unique_id=1583081540 instance=ExtResource("15_brw44")]

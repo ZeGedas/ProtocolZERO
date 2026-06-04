@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cyqp8yd2pyfje"]
+
+[ext_resource type="PackedScene" uid="uid://c1byj8mukvp6u" path="res://src/planets/UI/menu_ui.tscn" id="1_waxa0"]
+
+[node name="MainMenu" type="Control" unique_id=1437111990]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MenuUI" parent="." unique_id=1122430912 instance=ExtResource("1_waxa0")]

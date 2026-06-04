@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bhls5b6na5lgs"]
+
+[ext_resource type="Texture2D" uid="uid://bnjn84lpveb02" path="res://assets/sprites/characters/Gamma.png" id="1_o3nyh"]
+[ext_resource type="Script" uid="uid://cn1n02b31l7t8" path="res://src/planets/NPC/boss_guard_zone.gd" id="1_srnp3"]
+[ext_resource type="Texture2D" uid="uid://ck0uy2h1710if" path="res://assets/sprites/characters/Alpha.png" id="2_srnp3"]
+[ext_resource type="Texture2D" uid="uid://curlxgnfq20bj" path="res://assets/sprites/characters/Beta.png" id="3_ax6t6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r75ft"]
+radius = 89.005615
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kyr2s"]
+size = Vector2(148, 28)
+
+[node name="BossGuardZone" type="Area2D" unique_id=274974767]
+script = ExtResource("1_srnp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=390379834]
+shape = SubResource("CircleShape2D_r75ft")
+
+[node name="BossModels" type="Node2D" parent="." unique_id=635843302]
+
+[node name="Sprite2D" type="Sprite2D" parent="BossModels" unique_id=1438716025]
+texture = ExtResource("1_o3nyh")
+
+[node name="Sprite2D2" type="Sprite2D" parent="BossModels" unique_id=2073646114]
+position = Vector2(-53, -6)
+texture = ExtResource("2_srnp3")
+
+[node name="Sprite2D3" type="Sprite2D" parent="BossModels" unique_id=340217689]
+position = Vector2(50, -3)
+texture = ExtResource("3_ax6t6")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1497959431]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=394585752]
+shape = SubResource("RectangleShape2D_kyr2s")

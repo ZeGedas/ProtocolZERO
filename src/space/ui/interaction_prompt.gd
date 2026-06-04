@@ -25,8 +25,17 @@ func _process(delta: float) -> void:
 			land_on_planet()
 
 func land_on_planet() -> void:
-	if current_planet_data.scene_to_load != "":
-		print("Landing to: ", current_planet_data.planet_name)
-		get_tree().change_scene_to_file(current_planet_data.scene_to_load)
+	if current_planet_data.planet_name == "Zenith" and not StoryManager.has_met_general_zero:
+		trigger_scripted_battle()
 	else:
-		print("error")
+		get_tree().change_scene_to_file(current_planet_data.scene_to_load)
+
+func trigger_scripted_battle():
+	StoryManager.has_met_general_zero = true
+	
+	var player_team = PartyManager.get_active_party_names()
+	var enemy_team = ["General Zero"]
+	
+	var return_path = current_planet_data.scene_to_load
+	
+	BattleManager.setup_battle(player_team, enemy_team, return_path, "zero_event", Vector2.ZERO)

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://1dl72ljxxmfi"]
+
+[ext_resource type="Script" uid="uid://bbj7d1oy8dyv6" path="res://src/planets/NPC/npc_spawn_area.gd" id="1_qh1s4"]
+
+[node name="NPCSpawnArea" type="Node2D" unique_id=2061466911]
+script = ExtResource("1_qh1s4")

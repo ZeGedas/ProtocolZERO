@@ -8,16 +8,20 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if is_player_inside and event.is_action_pressed("interact") and not get_tree().paused:
+func _input(event: InputEvent) -> void:
+	var dialog_box = get_tree().current_scene.find_child("DialogBox", true, false)
+	if dialog_box and dialog_box.visible:
+		return
+
+	if is_player_inside and event.is_action_pressed("interact"):
 		_interact()
+		get_viewport().set_input_as_handled()
 
 func _interact() -> void:
 	pass
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		print("Žaidėjas užėjo ant NPC!") # <-- PRIDĖK ŠITĄ
 		is_player_inside = true
 		Events.interaction_prompt_requested.emit("Press [E] to " + prompt_message)
 

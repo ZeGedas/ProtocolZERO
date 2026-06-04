@@ -3,9 +3,7 @@ extends CanvasLayer
 @onready var fade_rect = $FadeRect
 
 func _ready() -> void:
-	# Žaidimo pradžioje padarome stačiakampį visiškai permatomą
 	fade_rect.modulate.a = 0.0
-	# Užtikriname, kad jis neblokuotų pelės paspaudimų normalaus žaidimo metu
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func change_scene(target_scene_path: String, fade_duration: float = 0.5) -> void:

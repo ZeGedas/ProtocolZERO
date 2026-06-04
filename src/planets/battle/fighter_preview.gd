@@ -35,8 +35,13 @@ func _render_character() -> void:
 	var texture_path = "res://assets/sprites/characters/" + f_name.to_lower() + ".png"
 	
 	if FileAccess.file_exists(texture_path):
-		sprite.texture = load(texture_path)
-		sprite.scale = Vector2(2, 2)
+		var tex = load(texture_path)
+		sprite.texture = tex
+		
+		if f_name.to_lower() == "syn":
+			sprite.scale = Vector2(1.0, 1.0)
+		else:
+			sprite.scale = Vector2(2, 2)
 	else:
 		print(f_name)
 	

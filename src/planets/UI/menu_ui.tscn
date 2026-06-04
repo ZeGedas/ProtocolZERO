@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://c1byj8mukvp6u"]
+
+[ext_resource type="Script" uid="uid://b3cav4se05qx5" path="res://src/planets/UI/menu_ui.gd" id="1_qlocs"]
+[ext_resource type="Texture2D" uid="uid://im38jjhsb1qu" path="res://assets/sprites/battle_ui/MainPanel03_upscaled.png" id="1_ucrmw"]
+[ext_resource type="Theme" uid="uid://p76qcpt1nb1e" path="res://src/planets/UI/theme.tres" id="2_sc66n"]
+[ext_resource type="FontFile" uid="uid://bon376t0ijvnn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="3_qlocs"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f4l8t"]
+texture = ExtResource("1_ucrmw")
+
+[node name="MenuUI" type="CanvasLayer" unique_id=1122430912]
+process_mode = 3
+script = ExtResource("1_qlocs")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=304250189]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_f4l8t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1194223037]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -35.5
+offset_right = 20.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_sc66n")
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=515614108]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_qlocs")
+theme_override_font_sizes/font_size = 42
+text = "PROTOCOL ZERO"
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer" unique_id=321151936]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Resume"
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1166822224]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Start game"
+
+[node name="MainButton" type="Button" parent="VBoxContainer" unique_id=1999258998]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Main menu"
+
+[node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=1794662276]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Continue game"
+
+[node name="SaveButton" type="Button" parent="VBoxContainer" unique_id=795332312]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Save game"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=765486305]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=572524031]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit game"

@@ -31,7 +31,8 @@ var selected_item_id: String = ""
 
 func _ready() -> void:
 	spawn_teams()
-	
+	if BattleManager.active_enemy_id == "zero_event":
+		DialogManager.start_dialog("pre_battle")
 	guard_button.pressed.connect(_on_guard_pressed)
 	items_button.pressed.connect(_on_items_pressed)
 	
@@ -419,17 +420,22 @@ func _setup_moral_choice_elements(xp_gained: int, credits_gained: int):
 
 func _check_and_trigger_level_ups():
 	if PartyManager.level_up_queue.size() == 0:
-		print("DEBUG_LEVEL_UP: No level ups in queue, leaving battle via SceneManager.")
+		print("DEBUG_LEVEL_UP: No level ups, returning to world.")
 		SceneManager.change_scene(BattleManager.return_scene)
 		return
 		
+	await SceneManager.fade_from_black(0.3)
+	
 	if is_instance_valid(ability_selection_ui):
 		if ability_selection_ui.ability_selected.is_connected(_on_character_chosen_ability):
 			ability_selection_ui.ability_selected.disconnect(_on_character_chosen_ability)
 		
 		ability_selection_ui.ability_selected.connect(_on_character_chosen_ability)
 			
-	_process_next_level_up()
+		_process_next_level_up()
+	else:
+		print("DEBUG_LEVEL_UP: ERROR - ability_selection_ui invalid! Returning anyway.")
+		SceneManager.change_scene(BattleManager.return_scene)
 
 func _process_next_level_up():
 	if PartyManager.level_up_queue.size() == 0:
@@ -485,15 +491,9 @@ func _on_kill_pressed(enemy_count: int):
 	
 func finish_battle_migration():
 	BattleManager.report_victory()
-	
 	await SceneManager.fade_to_black(0.3)
 	moral_choice_ui.hide()
-	
-	if PartyManager.level_up_queue.size() == 0:
-		_check_and_trigger_level_ups()
-	else:
-		_check_and_trigger_level_ups()
-		await SceneManager.fade_from_black(0.3)
+	_check_and_trigger_level_ups()
 
 func _restore_player_turn_ui():
 	var active_fighter = turn_manager.turn_queue[0] if turn_manager.turn_queue.size() > 0 else null

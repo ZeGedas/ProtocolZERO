@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cku73kwi0t8s6"]
+
+[ext_resource type="Script" uid="uid://dcbk7vf8anjhd" path="res://src/planets/UI/dialog_box.gd" id="1_v3rxu"]
+[ext_resource type="Theme" uid="uid://p76qcpt1nb1e" path="res://src/planets/UI/theme.tres" id="2_raf5b"]
+[ext_resource type="Texture2D" uid="uid://im38jjhsb1qu" path="res://assets/sprites/battle_ui/MainPanel03_upscaled.png" id="3_tjnhp"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4243v"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+texture = ExtResource("3_tjnhp")
+
+[node name="DialogBox" type="CanvasLayer" unique_id=1583081540]
+script = ExtResource("1_v3rxu")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1966062951]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_raf5b")
+theme_override_styles/panel = SubResource("StyleBoxTexture_4243v")
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1789896057]
+layout_mode = 2
+autowrap_mode = 1
+
+[node name="Timer" type="Timer" parent="PanelContainer" unique_id=1618740302]

@@ -34,6 +34,7 @@ offset_bottom = 40.0
 script = ExtResource("1_vadvf")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=548961413]
+visible = false
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1702339614]
 custom_minimum_size = Vector2(400, 400)

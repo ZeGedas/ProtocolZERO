@@ -170,6 +170,7 @@ _data = {
 }
 
 [node name="Follower" type="CharacterBody2D" unique_id=931214355]
+collision_layer = 0
 script = ExtResource("1_7j1bc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=828170057]
