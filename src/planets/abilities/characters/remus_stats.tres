@@ -9,8 +9,9 @@
 [resource]
 script = ExtResource("2_fpjft")
 name = "Remus"
-base_level = 4
+base_level = 9
 base_xp_to_next = 40
 abilities = Array[ExtResource("1_v8mn5")]([ExtResource("2_66jp4")])
 pool_level_5 = Array[ExtResource("1_v8mn5")]([ExtResource("3_66jp4"), ExtResource("4_nc6xu")])
+pool_level_10 = Array[ExtResource("1_v8mn5")]([ExtResource("3_66jp4"), ExtResource("4_nc6xu")])
 metadata/_custom_type_script = "uid://vftwep55kblw"

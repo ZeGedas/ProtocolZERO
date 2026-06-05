@@ -1,6 +1,7 @@
 extends Node2D
 
 func _ready() -> void:
+	AudioManager.play_music("res://assets/music/PlanetZenith.wav")
 	if BattleManager.player_world_position != Vector2.ZERO:
 		call_deferred("_restore_player_position")
 

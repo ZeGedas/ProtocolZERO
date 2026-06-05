@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dp3xt8tw1w8am" path="res://assets/sprites/battle_ui/SelectPanel01.png" id="6_yd66s"]
 [ext_resource type="Texture2D" uid="uid://dbr4vn6sj7gjq" path="res://assets/sprites/battle_ui/SelectPanel02.png" id="7_vl5m4"]
 [ext_resource type="Texture2D" uid="uid://c7lp38553hjou" path="res://assets/sprites/battle_ui/SelectPanel03.png" id="8_nrbyt"]
+[ext_resource type="Script" uid="uid://dyw0ddb4ixgyq" path="res://src/global/my_button.gd" id="9_m6qtb"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_id2de"]
 texture = ExtResource("2_3npa2")
@@ -78,10 +79,12 @@ size_flags_vertical = 3
 [node name="DescriptionLabel" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1418416621]
 layout_mode = 2
 
-[node name="CloseButton" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=162034166]
+[node name="CloseButton" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=47831677]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_m6qtb")
 theme_override_styles/normal = SubResource("StyleBoxTexture_7n4m5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4uxuv")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1y8uy")
 text = "Close [E]"
+script = ExtResource("9_m6qtb")
+metadata/_custom_type_script = "uid://dyw0ddb4ixgyq"

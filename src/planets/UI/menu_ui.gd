@@ -10,7 +10,6 @@ func _ready():
 	_connect_button("VBoxContainer/ContinueButton", _on_continue_button_pressed)
 	_connect_button("VBoxContainer/MainButton", _on_main_button_pressed)
 	_connect_button("VBoxContainer/SaveButton", _on_save_button_pressed)
-	_connect_button("VBoxContainer/SettingsButton", _on_settings_button_pressed)
 	_connect_button("VBoxContainer/QuitButton", _on_quit_button_pressed)
 	
 	setup_menu_buttons()
@@ -32,7 +31,6 @@ func setup_menu_buttons():
 		"Continue": $VBoxContainer/ContinueButton if has_node("VBoxContainer/ContinueButton") else null,
 		"Main": $VBoxContainer/MainButton if has_node("VBoxContainer/MainButton") else null,
 		"Save": $VBoxContainer/SaveButton if has_node("VBoxContainer/SaveButton") else null,
-		"Settings": $VBoxContainer/SettingsButton if has_node("VBoxContainer/SettingsButton") else null,
 		"Quit": $VBoxContainer/QuitButton if has_node("VBoxContainer/QuitButton") else null
 	}
 	
@@ -71,9 +69,6 @@ func _on_main_button_pressed():
 func _on_save_button_pressed():
 	SaveManager.save_game()
 	toggle_menu()
-
-func _on_settings_button_pressed():
-	print("Settings paspaustas")
 
 func _on_quit_button_pressed():
 	get_tree().quit()

@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://i7a1rfgdf5pe" path="res://assets/sprites/planets/PlanetMeridian.png" id="1_nt2ax"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_57vfi"]
+radius = 101.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_nt2ax"]
 atlas = ExtResource("1_nt2ax")
 region = Rect2(0, 0, 200, 200)
@@ -220,15 +223,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_57vfi"]
-radius = 101.0
-
 [node name="PlanetMeridian" type="Area2D" unique_id=100172238]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=460300948]
+shape = SubResource("CircleShape2D_57vfi")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=791231473]
 sprite_frames = SubResource("SpriteFrames_fk3i0")
 animation = &"Meridian"
 autoplay = "Meridian"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=460300948]
-shape = SubResource("CircleShape2D_57vfi")

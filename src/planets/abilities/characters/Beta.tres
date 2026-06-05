@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://c5kjjcwryscg5"]
+
+[ext_resource type="Script" uid="uid://ddq0nylhtfded" path="res://src/planets/abilities/ability.gd" id="1_r0usw"]
+[ext_resource type="Resource" uid="uid://oyjrljbo3a4n" path="res://src/planets/abilities/instances/attack.tres" id="2_dy7vu"]
+[ext_resource type="Script" uid="uid://vftwep55kblw" path="res://src/planets/abilities/characters/character_stats.gd" id="2_s7ll4"]
+
+[resource]
+script = ExtResource("2_s7ll4")
+name = "Beta"
+max_hp = 120
+abilities = Array[ExtResource("1_r0usw")]([ExtResource("2_dy7vu")])
+metadata/_custom_type_script = "uid://vftwep55kblw"

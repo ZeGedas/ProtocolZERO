@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="ProtocolZero"
-run/main_scene="uid://cum6bn2637co6"
+run/main_scene="uid://cyqp8yd2pyfje"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://cmgij4jjy058p"
 
 [autoload]
 
@@ -27,6 +31,7 @@ InputManager="*uid://bie5fxx6opfs7"
 SaveManager="*uid://cjeh5rei4uya7"
 DialogManager="*uid://fbbctys71w01"
 StoryManager="*uid://c652p542obyq8"
+AudioManager="*uid://dmwwfiogrn0av"
 
 [editor]
 

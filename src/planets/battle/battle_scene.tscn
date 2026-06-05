@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dp3xt8tw1w8am" path="res://assets/sprites/battle_ui/SelectPanel01.png" id="7_ma3fd"]
 [ext_resource type="Texture2D" uid="uid://c7lp38553hjou" path="res://assets/sprites/battle_ui/SelectPanel03.png" id="8_1fu06"]
 [ext_resource type="Texture2D" uid="uid://dbr4vn6sj7gjq" path="res://assets/sprites/battle_ui/SelectPanel02.png" id="9_1fu06"]
+[ext_resource type="Script" uid="uid://dyw0ddb4ixgyq" path="res://src/global/my_button.gd" id="10_h8mna"]
 [ext_resource type="PackedScene" uid="uid://y1vlhjtfqah4" path="res://src/planets/UI/inventory_ui.tscn" id="13_vk14u"]
 [ext_resource type="PackedScene" uid="uid://bqb3gnkohpp0u" path="res://src/planets/UI/ability_selecton_ui.tscn" id="14_3o5q8"]
 [ext_resource type="PackedScene" uid="uid://cku73kwi0t8s6" path="res://src/planets/UI/dialog_box.tscn" id="15_brw44"]
@@ -132,7 +133,7 @@ size_flags_stretch_ratio = 0.0
 [node name="AbilitiesList" type="HBoxContainer" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox/ScrollContainer" unique_id=376926329]
 layout_mode = 2
 
-[node name="GuardButton" type="Button" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=1090383619]
+[node name="GuardButton" type="Button" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=188319583]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_1s6qd")
@@ -141,8 +142,10 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1fu06")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3o5q8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_vk14u")
 text = "GUARD"
+script = ExtResource("10_h8mna")
+metadata/_custom_type_script = "uid://dyw0ddb4ixgyq"
 
-[node name="ItemsButton" type="Button" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=562637151]
+[node name="ItemsButton" type="Button" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=1926268595]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_1s6qd")
@@ -151,6 +154,8 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_brw44")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_h8mna")
 theme_override_styles/hover = SubResource("StyleBoxTexture_3own5")
 text = "ITEMS"
+script = ExtResource("10_h8mna")
+metadata/_custom_type_script = "uid://dyw0ddb4ixgyq"
 
 [node name="Portrait" type="TextureRect" parent="CanvasLayer/BattleHUD/MarginContainer/MainHBox" unique_id=1856336963]
 custom_minimum_size = Vector2(100, 100)

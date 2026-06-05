@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_65fqg")
-damage = 30
+damage = 50
 name = "Shoot"
 metadata/_custom_type_script = "uid://ceeadgnt0coy2"

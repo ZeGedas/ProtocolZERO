@@ -30,6 +30,7 @@ var is_selecting_item_target: bool = false
 var selected_item_id: String = ""
 
 func _ready() -> void:
+	AudioManager.play_music("res://assets/music/Battle.wav")
 	spawn_teams()
 	if BattleManager.active_enemy_id == "zero_event":
 		DialogManager.start_dialog("pre_battle")

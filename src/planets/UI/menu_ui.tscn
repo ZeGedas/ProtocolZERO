@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://im38jjhsb1qu" path="res://assets/sprites/battle_ui/MainPanel03_upscaled.png" id="1_ucrmw"]
 [ext_resource type="Theme" uid="uid://p76qcpt1nb1e" path="res://src/planets/UI/theme.tres" id="2_sc66n"]
 [ext_resource type="FontFile" uid="uid://bon376t0ijvnn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="3_qlocs"]
+[ext_resource type="Script" uid="uid://dyw0ddb4ixgyq" path="res://src/global/my_button.gd" id="5_68qq2"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f4l8t"]
 texture = ExtResource("1_ucrmw")
@@ -41,49 +42,54 @@ theme_override_fonts/font = ExtResource("3_qlocs")
 theme_override_font_sizes/font_size = 42
 text = "PROTOCOL ZERO"
 
-[node name="ResumeButton" type="Button" parent="VBoxContainer" unique_id=321151936]
+[node name="ResumeButton" type="Button" parent="VBoxContainer" unique_id=236450923]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Resume"
+script = ExtResource("5_68qq2")
+metadata/_custom_type_script = "uid://dyw0ddb4ixgyq"
 
-[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1166822224]
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1223855813]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Start game"
+script = ExtResource("5_68qq2")
+metadata/_custom_type_script = "uid://dyw0ddb4ixgyq"
 
-[node name="MainButton" type="Button" parent="VBoxContainer" unique_id=1999258998]
+[node name="MainButton" type="Button" parent="VBoxContainer" unique_id=354143393]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Main menu"
+script = ExtResource("5_68qq2")
+metadata/_custom_type_script = "uid://dyw0ddb4ixgyq"
 
-[node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=1794662276]
+[node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=1560181107]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Continue game"
+script = ExtResource("5_68qq2")
+metadata/_custom_type_script = "uid://dyw0ddb4ixgyq"
 
-[node name="SaveButton" type="Button" parent="VBoxContainer" unique_id=795332312]
+[node name="SaveButton" type="Button" parent="VBoxContainer" unique_id=1160490704]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Save game"
+script = ExtResource("5_68qq2")
+metadata/_custom_type_script = "uid://dyw0ddb4ixgyq"
 
-[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=765486305]
-custom_minimum_size = Vector2(200, 50)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-text = "Settings"
-
-[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=572524031]
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1571213147]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Quit game"
+script = ExtResource("5_68qq2")
+metadata/_custom_type_script = "uid://dyw0ddb4ixgyq"

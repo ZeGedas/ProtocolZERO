@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://541l7vah8skn" path="res://assets/sprites/planets/PlanetXerox.png" id="1_g62hj"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g62hj"]
+radius = 102.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_g62hj"]
 atlas = ExtResource("1_g62hj")
 region = Rect2(0, 0, 200, 200)
@@ -220,15 +223,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_g62hj"]
-radius = 102.0
-
 [node name="PlanetXerox" type="Area2D" unique_id=1637369480]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=326752357]
+shape = SubResource("CircleShape2D_g62hj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1756003334]
 sprite_frames = SubResource("SpriteFrames_ricgr")
 animation = &"Xerox"
 autoplay = "Xerox"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=326752357]
-shape = SubResource("CircleShape2D_g62hj")
